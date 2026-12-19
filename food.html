@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRAVEL GO | Isan Flavor Lab — 20 จังหวัดภาคอีสาน</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#1f6f4a;--dark:#0d2419;--forest:#154730;--gold:#f4b942;--clay:#c85a32;--chili:#a8322d;
+  --light:#e7f4ec;--cream:#f4f8f4;--border:#c7dfd0;--ink:#16291e;--muted:#4d6656
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Prompt',sans-serif;scroll-behavior:smooth}
+body{background:radial-gradient(circle at 10% 0%,#d7ede0 0%,transparent 38%),radial-gradient(circle at 92% 8%,#fbe5b1 0%,transparent 34%),linear-gradient(180deg,#e3f1e7 0,var(--cream) 320px,#eef5ef 100%);color:var(--ink)}
+body.cook-focus .dish-photo-wrap,body.cook-focus .prov-note,body.cook-focus .radar-box{display:none}
+
+.progress-track{position:fixed;top:0;left:0;width:100%;height:4px;z-index:1200;background:#0d241922;pointer-events:none}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--gold),var(--clay))}
+
+nav{position:sticky;top:0;z-index:1000;background:linear-gradient(90deg,var(--dark),var(--forest));padding:12px 7%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 6px 22px #0d241933}
+.brand-group{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.back-link{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#ffe69e;background:#ffffff1a;border:1px solid #f4b94277;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;transition:.18s}
+.back-link:hover{background:var(--gold);color:var(--dark)}
+.logo{font-size:22px;font-weight:700;color:white;text-decoration:none;letter-spacing:.4px}
+.live-prov{font-size:12px;font-weight:600;color:var(--dark);background:var(--gold);padding:4px 12px;border-radius:999px}
+.menu-toggle{width:42px;height:42px;border:1px solid #f4b94266;border-radius:12px;background:#ffffff18;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5.5px;cursor:pointer}
+.menu-toggle span{width:20px;height:2px;background:#ffe69e;border-radius:4px;transition:.22s}
+.menu-toggle.active span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.menu-toggle.active span:nth-child(2){opacity:0}
+.menu-toggle.active span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.menu{position:absolute;top:calc(100% + 8px);right:7%;width:220px;background:white;border-radius:15px;padding:10px;box-shadow:0 14px 32px #0d241936;display:flex;flex-direction:column;gap:3px;opacity:0;visibility:hidden;transform:translateY(-8px);transition:.2s}
+.menu.show{opacity:1;visibility:visible;transform:translateY(0)}
+.menu a{display:block;padding:11px 14px;border-radius:9px;color:var(--ink);text-decoration:none;font-size:14px}
+.menu a:hover{background:var(--light);color:var(--green)}
+
+.hero{
+  background:
+    radial-gradient(circle at 82% 18%,#f4b94255,transparent 42%),
+    radial-gradient(circle at 18% 85%,#c85a3255,transparent 45%),
+    linear-gradient(135deg,#091c13e6 0%,#164b33d6 55%,#2c1911e6 100%),
+    url("2.png") center/cover;
+  color:white;padding:58px 7% 84px;border-bottom:4px solid var(--gold)
+}
+.hero-inner{max-width:940px;margin:0 auto}
+.crumb{font-size:12.5px;color:#ffd97d;margin-bottom:10px}
+.crumb a{color:#ffd97d;text-decoration:none}
+.hero h1{font-size:clamp(34px,5.6vw,54px);font-weight:700;line-height:1.12;color:#ffe69e;text-shadow:0 4px 18px #00000077;margin-bottom:10px}
+.hero p{font-size:15px;color:#eef8f1;max-width:700px;line-height:1.75}
+.hero-bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
+.btn-hero{border:1px solid #ffd97d;background:#f4b9422b;color:#ffe69e;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;transition:.2s}
+.btn-hero:hover,.btn-hero.on{background:var(--gold);color:var(--dark)}
+.timer-pill{display:inline-flex;align-items:center;gap:8px;background:#08160fe0;border:1px solid #f4b94288;color:#ffe69e;padding:7px 14px;border-radius:999px;font-size:13px;font-variant-numeric:tabular-nums}
+.timer-pill button{border:0;background:#f4b94233;color:#ffe69e;padding:3px 9px;border-radius:999px;font-size:11.5px;cursor:pointer}
+
+.deck{max-width:940px;margin:-40px auto 0;padding:0 16px;position:relative;z-index:3}
+.deck-box{background:white;border:2px solid var(--gold);border-radius:22px;padding:16px 18px;box-shadow:0 18px 38px #0d241922;display:flex;flex-direction:column;gap:12px}
+.deck-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.search{flex:1;min-width:220px;background:var(--light);border:1px solid var(--border);border-radius:999px;padding:7px 16px;display:flex;align-items:center;gap:8px}
+.search input{width:100%;border:0;background:transparent;outline:0;font-size:14px;color:var(--dark)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--border);background:white;color:var(--ink);padding:7px 13px;border-radius:999px;font-size:12.5px;cursor:pointer;transition:.18s}
+.chip.active,.chip:hover{background:linear-gradient(135deg,var(--green),var(--forest));color:white;border-color:var(--green)}
+.deck-meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;border-top:1px dashed var(--border);padding-top:10px;font-size:12.5px;color:var(--muted)}
+.scale-group{display:flex;align-items:center;gap:6px}
+.scale-btn{border:1px solid var(--border);background:var(--cream);color:var(--dark);padding:4px 10px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer}
+.scale-btn.active{background:var(--clay);color:white;border-color:var(--clay)}
+
+.rail{max-width:940px;margin:16px auto 0;padding:0 16px;display:flex;gap:7px;overflow-x:auto;padding-bottom:6px}
+.rail a{flex-shrink:0;text-decoration:none;font-size:12px;font-weight:500;color:var(--ink);background:white;border:1px solid var(--border);padding:6px 13px;border-radius:999px;transition:.18s}
+.rail a:hover{border-color:var(--clay);color:white;background:var(--clay)}
+
+main{max-width:940px;margin:0 auto;padding:24px 16px 80px;display:flex;flex-direction:column;gap:30px}
+.prov-section{background:white;border:1px solid var(--border);border-left:6px solid var(--green);border-radius:26px;padding:28px;box-shadow:0 12px 30px #0d241910;scroll-margin-top:80px}
+.prov-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px;padding-bottom:16px;margin-bottom:18px;border-bottom:2px solid var(--light)}
+.prov-name{font-size:32px;font-weight:700;color:var(--dark);line-height:1.1}
+.prov-note{font-size:13.5px;color:var(--muted);margin-top:5px;max-width:560px}
+.prov-tags{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.tag-zone{font-size:12px;font-weight:700;color:white;background:var(--green);padding:5px 12px;border-radius:999px}
+.tag-vibe{font-size:12px;font-weight:700;color:#6f3900;background:linear-gradient(135deg,#ffe9a8,#ffd066);border:1px solid #e5ad36;padding:5px 12px;border-radius:999px}
+.btn-print{border:1px solid var(--border);background:var(--cream);color:var(--dark);padding:5px 12px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer}
+.btn-print:hover{background:var(--gold)}
+
+.radar-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;background:linear-gradient(135deg,#f1f9f4,#fff8e7);border:1px solid #dce9df;border-radius:16px;padding:12px 14px;margin-bottom:20px}
+.meter{display:flex;flex-direction:column;gap:4px}
+.meter span{font-size:11.5px;color:var(--dark);font-weight:600}
+.meter-bar{height:7px;border-radius:999px;background:#dce9df;overflow:hidden}
+.meter-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--green),var(--gold),var(--clay))}
+
+.popular-title{display:inline-flex;align-items:center;gap:8px;font-size:17px;font-weight:700;color:var(--clay);margin-bottom:14px}
+.popular-title::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px #f4b94244}
+
+.dish-list{display:flex;flex-direction:column;gap:20px}
+.dish-card{background:linear-gradient(180deg,#ffffff 0%,#f7fbf8 100%);border:1px solid #d7e7dc;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.dish-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.dish-name{font-size:22px;font-weight:700;color:var(--dark)}
+.dish-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.dish-yield,.file-chip{font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px}
+.file-chip{color:white;background:var(--clay)}
+.dish-yield{color:var(--forest);background:#fff4d1;border:1px solid #e6b85c}
+.dish-photo-wrap{border-radius:16px;overflow:hidden;background:var(--light);border:2px solid #e1efe5}
+.dish-photo{width:100%;max-height:400px;object-fit:cover;display:block}
+.sub-label{font-size:12.5px;font-weight:700;color:var(--green);letter-spacing:.3px}
+.recipe-prose{font-size:14.5px;line-height:1.85;color:#23372a}
+.recipe-steps{list-style:none;display:flex;flex-direction:column;gap:8px}
+.recipe-steps li{background:white;border:1px solid #dce9df;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.65;display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.recipe-steps li.done{opacity:.65;text-decoration:line-through;background:var(--light)}
+.step-dot{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--green);color:white;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;margin-top:2px}
+.recipe-steps li.done .step-dot{background:var(--gold);color:var(--dark)}
+
+.dish-foot{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.callout{flex:1;min-width:220px;background:#fff4f0;border-left:4px solid var(--chili);border-radius:12px;padding:10px 14px;font-size:13px;color:#4a1d1a}
+.callout strong{color:var(--chili)}
+.pairing{background:linear-gradient(135deg,#e4f4ea,#fff5d8);border:1px solid #cde2d3;border-radius:12px;padding:10px 14px;font-size:13px;color:var(--forest)}
+
+.empty{text-align:center;padding:44px 20px;background:white;border:1px solid var(--border);border-radius:20px;color:var(--muted)}
+footer{background:linear-gradient(90deg,var(--dark),var(--forest));color:#e9f4ec;text-align:center;padding:28px 16px;font-size:13px;border-top:4px solid var(--gold)}
+
+@media print{
+  nav,.progress-track,.hero,.deck,.rail,footer,.btn-print{display:none!important}
+  body{background:white}
+  .prov-section:not(.print-target){display:none!important}
+  .prov-section.print-target{box-shadow:none;border:0;padding:0}
+}
+@media(max-width:650px){
+  .prov-section{padding:18px;border-radius:20px}
+  .prov-name{font-size:25px}
+}
+</style>
+</head>
+<body>
+<div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+
+<nav>
+  <div class="brand-group">
+    <a href="index.html#categories" class="back-link" id="backLink" onclick="goBackLink(event)">← ย้อนกลับ</a>
+    <a href="index.html#home" class="logo">TRAVEL GO</a>
+    <span class="live-prov" id="liveProv">นครราชสีมา</span>
+  </div>
+  <button type="button" class="menu-toggle" id="menuToggle" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mainMenu" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+  <div class="menu" id="mainMenu">
+    <a href="index.html#home" onclick="closeMenu()">หน้าแรก</a>
+    <a href="index.html#categories" onclick="closeMenu()">หมวดหมู่</a>
+    <a href="index.html#searchInput" onclick="closeMenu()">จังหวัด</a>
+    <a href="weather.html" onclick="closeMenu()">สภาพอากาศ</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="crumb"><a href="index.html">หน้าแรก</a> › หมวดหมู่ › อาหารขึ้นชื่อ</div>
+    <h1>Isan Flavor Lab</h1>
+    <p>สมุดบันทึกอาหารยอดนิยม 20 จังหวัดอีสาน — ใช้รูป <code>1.png</code> ถึง <code>20.png</code> ที่อยู่โฟลเดอร์เดียวกับ <code>food.html</code></p>
+    <div class="hero-bar">
+      <button type="button" class="btn-hero" onclick="jumpRandom()">🎲 สุ่มจังหวัด</button>
+      <button type="button" class="btn-hero" id="focusBtn" onclick="toggleFocus()">🍳 โหมดโฟกัสครัว</button>
+      <div class="timer-pill">
+        <span id="timerDisplay">00:00</span>
+        <button type="button" onclick="startTimer(180)">3 นาที</button>
+        <button type="button" onclick="startTimer(300)">5 นาที</button>
+        <button type="button" onclick="startTimer(600)">10 นาที</button>
+        <button type="button" onclick="resetTimer()">รีเซ็ต</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="deck">
+  <div class="deck-box">
+    <div class="deck-row">
+      <div class="search">
+        <span>🔎</span>
+        <input id="q" type="text" placeholder="ค้นหาจังหวัด ชื่ออาหาร วิธีทำ หรือเคล็ดลับ..." oninput="render()">
+      </div>
+      <div class="chips" id="zoneChips">
+        <button type="button" class="chip active" data-zone="all" onclick="setZone('all',this)">ทั้งหมด (20)</button>
+        <button type="button" class="chip" data-zone="upper" onclick="setZone('upper',this)">อีสานตอนบน</button>
+        <button type="button" class="chip" data-zone="middle" onclick="setZone('middle',this)">อีสานตอนกลาง</button>
+        <button type="button" class="chip" data-zone="lower" onclick="setZone('lower',this)">อีสานตอนล่าง</button>
+      </div>
+    </div>
+    <div class="deck-meta">
+      <div class="chips">
+        <button type="button" class="chip active" id="mProse" onclick="setMode('prose')">อ่านรวดเดียว</button>
+        <button type="button" class="chip" id="mSteps" onclick="setMode('steps')">แยกขั้น 1-2-3 (ติ๊กได้)</button>
+      </div>
+      <div class="scale-group">
+        <span>สัดส่วน:</span>
+        <button type="button" class="scale-btn active" onclick="setScale(1,this)">x1</button>
+        <button type="button" class="scale-btn" onclick="setScale(2,this)">x2</button>
+        <button type="button" class="scale-btn" onclick="setScale(4,this)">x4</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="rail" id="rail"></div>
+<main id="codexMain"></main>
+<footer><p>TRAVEL GO | Isan Flavor Lab — 20 จังหวัดภาคอีสาน</p></footer>
+
+<script>
+const codex=[
+  {id:"korat",name:"นครราชสีมา",zone:"lower",zoneLabel:"อีสานตอนล่าง",vibe:"เส้นเด้ง · ซอสฉ่ำ",note:"สมดุลความหวานเค็มจากซอสผัดและกลิ่นไฟอ่อนที่ไม่ทำให้เส้นขาด",flavor:[65,55,75,50,90],dishes:[
+    {name:"ผัดหมี่โคราช",servings:2,pic:1,recipe:"แช่เส้นหมี่โคราชให้นิ่มแล้วสะเด็ดน้ำ เจียวกระเทียมกับหมูสับให้หอม เติมซอสผัดหมี่ น้ำตาลปี๊บ น้ำปลา และน้ำมะขามเปียก ใส่เส้นลงผัดไฟกลางจนซอสซึม ปิดท้ายด้วยถั่วงอกและต้นหอม",pitfall:"แช่น้ำนานเกินไปจะทำให้เส้นเละตอนผัด",pair:"คู่กับส้มตำไทยหรือแคบหมู"},
+    {name:"ไก่ย่างไม้มะดัน",servings:4,pic:2,recipe:"โขลกกระเทียม พริกไทย รากผักชี และเกลือคลุกเนื้อไก่ หมักซอสปรุงรสและน้ำตาลปี๊บอย่างน้อย 2 ชั่วโมง แล้วย่างไฟอ่อนพลิกกลับสม่ำเสมอจนหนังกรอบ",pitfall:"ใช้ไฟแรงเกินจะไหม้นอกแต่ข้างในไม่สุก",pair:"คู่กับข้าวเหนียวนึ่งร้อนและแจ่วพริกป่น"}
+  ]},
+  {id:"buriram",name:"บุรีรัมย์",zone:"lower",zoneLabel:"อีสานตอนล่าง",vibe:"ตุ๋นเปื่อย · น้ำจิ้มข้น",note:"เน้นเทคนิคการเคี่ยวให้คอลลาเจนละลายและตัดเลี่ยนด้วยรสเปรี้ยว",flavor:[55,60,75,60,85],dishes:[
+    {name:"ขาหมูนางรอง",servings:4,pic:3,recipe:"ลวกขาหมูให้สะอาดแล้วทอดพอตึงผิว ตุ๋นในน้ำพะโล้ใส่โป๊ยกั๊ก อบเชย กระเทียม พริกไทย และน้ำตาลเคี่ยวไฟอ่อน 2–3 ชั่วโมงจนเนื้อเปื่อยนุ่ม เสิร์ฟคู่คะน้าและพริกน้ำส้ม",pitfall:"ไม่พักน้ำพะโล้ให้เดือดนิ่งก่อนช้อนฟองจะขุ่น",pair:"คู่กับคะน้าลวกและกระเทียมกลีบเล็ก"},
+    {name:"ลูกชิ้นยืนกิน",servings:2,pic:4,recipe:"ปั้นเนื้อสัตว์ปรุงรสแล้วลวกให้สุก ก่อนเสิร์ฟนำไปทอดหรือย่างไฟให้ผิวเกรียมเล็กน้อย ราดน้ำจิ้มมะขามเปียกเคี่ยวกับพริกแห้งและหอมเจียว",pitfall:"เคี่ยวน้ำจิ้มไฟแรงจะขมไหม้",pair:"คู่กับแตงกวาและกะหล่ำปลีซอย"}
+  ]},
+  {id:"surin",name:"สุรินทร์",zone:"lower",zoneLabel:"อีสานตอนล่าง",vibe:"ซุปใส · แป้งนุ่ม",note:"หัวใจอยู่ที่ความใสของน้ำซุปและจังหวะลวกเส้นสด",flavor:[45,45,70,70,80],dishes:[
+    {name:"ก๋วยจั๊บญวน",servings:2,pic:5,recipe:"ต้มน้ำซุปกระดูกหมูให้กลมกล่อม ลวกเส้นสดแป้งเหนียวนุ่มในน้ำเดือด ตักใส่ชามวางหมูยอ กระดูกหมู โรยหอมเจียว ต้นหอม และผักชีฝรั่ง",pitfall:"ใส่เส้นลงหม้อซุปโดยตรงจะทำให้น้ำข้นขุ่น",pair:"คู่กับปาท่องโก๋กรอบหรือพริกผัด"}
+  ]},
+  {id:"sisaket",name:"ศรีสะเกษ",zone:"lower",zoneLabel:"อีสานตอนล่าง",vibe:"เนื้อแน่น · หอมพริกไทย",note:"ความเด้งของเนื้อบดละเอียดที่ขึ้นอยู่กับอุณหภูมิขณะนวด",flavor:[50,40,75,65,80],dishes:[
+    {name:"หมูยอศรีสะเกษ",servings:3,pic:6,recipe:"บดเนื้อหมูไม่ติดมันผสมมันหมูเล็กน้อย ปรุงเกลือ พริกไทย และเครื่องเทศ ห่อใบตองแน่นแล้วนึ่งจนสุก หั่นทานคู่ผักสดหรือลวกจิ้ม",pitfall:"นวดเนื้อจนร้อนเกินไปจะทำให้เนื้อร่วนไม่เด้ง",pair:"คู่กับน้ำจิ้มซีฟู้ดหรือผักชีฝรั่ง"}
+  ]},
+  {id:"ubon",name:"อุบลราชธานี",zone:"lower",zoneLabel:"อีสานตอนล่าง",vibe:"เผ็ดพริกไทย · ข้าวคั่วจัด",note:"กลิ่นคั่วแห้งเป็นตัวชูรสทั้งในชามซุปและจานยำสับ",flavor:[85,65,80,75,80],dishes:[
+    {name:"ก๋วยจั๊บอุบล",servings:2,pic:5,recipe:"เคี่ยวน้ำซุปกระดูกหมูใส่รากผักชีและพริกไทยเม็ด ต้มเส้นสดให้ใสและนุ่ม ใส่หมูยอและหมูสับ ปรุงรสด้วยพริกป่นและมะนาว",pitfall:"บีบมะนาวตอนซุปร้อนจัดจะให้รสขม",pair:"คู่กับหมูยอทอดและผักสด"},
+    {name:"ลาบเป็ดอุบล",servings:2,pic:7,recipe:"รวนเนื้อเป็ดสับกับน้ำซุปเล็กน้อยให้สุก ปรุงน้ำปลา น้ำมะนาว ข้าวคั่ว พริกป่น หอมแดง และสะระแหน่ คลุกให้เข้ากันเสิร์ฟพร้อมผักแกล้ม",pitfall:"ใส่ข้าวคั่วเร็วเกินไปจะดูดน้ำจนแห้งสาก",pair:"คู่กับใบสะระแหน่และกะหล่ำปลี"}
+  ]},
+  {id:"yasothon",name:"ยโสธร",zone:"lower",zoneLabel:"อีสานตอนล่าง",vibe:"นัวเข้ม · สมุนไพรแห้ง",note:"ผัดสมุนไพรให้แห้งหอมก่อนคลุกปลาร้าเพื่อลดกลิ่นคาว",flavor:[80,65,90,85,75],dishes:[
+    {name:"ปลาร้าบอง",servings:3,pic:8,recipe:"สับเนื้อปลาร้าให้ละเอียด ผัดกับตะไคร้ ข่า หอมแดง กระเทียม และพริกแห้งคั่วบด ปรุงน้ำมะขามเปียกเล็กน้อยจนหอมแห้ง ทานกับข้าวเหนียว",pitfall:"ไม่คั่วพริกและสมุนไพรให้แห้งจะเก็บได้สั้น",pair:"คู่กับแตงกวาและมะเขือเปราะ"}
+  ]},
+  {id:"amnatcharoen",name:"อำนาจเจริญ",zone:"lower",zoneLabel:"อีสานตอนล่าง",vibe:"ซุปหอม · ไก่บ้านแน่น",note:"ต้มไก่บ้านให้สุกทั่วถึงโดยไม่เละจนเสียทรง",flavor:[60,70,70,85,75],dishes:[
+    {name:"ต้มไก่บ้าน",servings:3,pic:9,recipe:"ต้มไก่บ้านสับกับข่า ตะไคร้ ใบมะกรูด และหอมแดงจนเนื้อนุ่ม ปรุงน้ำปลาและน้ำมะนาว โรยผักชีใบเลื่อยซดร้อน ๆ",pitfall:"คนแรงระหว่างต้มจะทำให้น้ำซุปขุ่น",pair:"คู่กับพริกขี้หนูสวนบุบ"}
+  ]},
+  {id:"chaiyaphum",name:"ชัยภูมิ",zone:"middle",zoneLabel:"อีสานตอนกลาง",vibe:"เปรี้ยวละมุน · หมักกำลังดี",note:"รสเปรี้ยวเกิดจากการหมักธรรมชาติ ไม่ใช่น้ำส้มสายชู",flavor:[65,80,75,70,80],dishes:[
+    {name:"หม่ำชัยภูมิ",servings:3,pic:10,recipe:"สับเนื้อวัวหรือหมูผสมกระเทียม ข้าวคั่ว เกลือ และเครื่องในเล็กน้อย ยัดไส้แน่นแล้วหมักจนเกิดรสเปรี้ยวกลมกล่อม ก่อนนำไปย่างหรือทอด",pitfall:"ยัดไส้หลวมเกินไปจะแตกตอนย่าง",pair:"คู่กับขิงอ่อนและพริกแห้ง"}
+  ]},
+  {id:"khonkaen",name:"ขอนแก่น",zone:"middle",zoneLabel:"อีสานตอนกลาง",vibe:"หม้อดินเดือด · หนังกรอบ",note:"ตัดกันระหว่างความร้อนระอุของสมุนไพรกับความกรอบของหนังย่าง",flavor:[80,65,80,90,85],dishes:[
+    {name:"ไก่ย่างเขาสวนกวาง",servings:4,pic:2,recipe:"หมักไก่ด้วยกระเทียม พริกไทย ซีอิ๊วขาว และน้ำตาลเล็กน้อย ย่างถ่านไฟปานกลางจนหนังกรอบสีทอง ทานคู่แจ่วพริกป่น",pitfall:"ทาซอสหวานเร็วเกินไปจะไหม้ก่อนสุก",pair:"คู่กับส้มตำปูปลาร้า"},
+    {name:"แจ่วฮ้อน",servings:3,pic:11,recipe:"ต้มน้ำซุปสมุนไพรใส่ตะไคร้ ใบมะกรูด ข่า และโหระพาในหม้อดิน จุ่มเนื้อหรือหมูหมักนุ่มกับผักสด คู่กับน้ำจิ้มแจ่วข้าวคั่ว",pitfall:"ลวกเนื้อนานเกินไปจะเหนียว",pair:"คู่กับไข่ไก่ตีและผักชีฝรั่ง"}
+  ]},
+  {id:"mahasarakham",name:"มหาสารคาม",zone:"middle",zoneLabel:"อีสานตอนกลาง",vibe:"ซุปนัว · จุ่มเพลิน",note:"น้ำซุปสมุนไพรเบา ๆ ที่ช่วยชูรสเนื้อหมักและน้ำจิ้ม",flavor:[75,65,75,85,80],dishes:[
+    {name:"จิ้มจุ่ม",servings:3,pic:12,recipe:"เคี่ยวน้ำซุปสมุนไพรให้หอม ใส่หมูหมัก ตับ ผักบุ้ง และวุ้นเส้นลงลวกในหม้อดิน จิ้มกับน้ำจิ้มพริกป่นข้าวคั่ว",pitfall:"ใส่วุ้นเส้นทิ้งไว้นานจะอืดดูดซุปหมด",pair:"คู่กับผักบุ้งไทยและโหระพา"}
+  ]},
+  {id:"roiet",name:"ร้อยเอ็ด",zone:"middle",zoneLabel:"อีสานตอนกลาง",vibe:"ซุปกลม · เส้นลื่น",note:"ซดได้เรื่อย ๆ ทั้งมื้อเช้าและมื้อค่ำ",flavor:[55,50,75,65,80],dishes:[
+    {name:"ข้าวเปียกเส้น",servings:2,pic:13,recipe:"ต้มน้ำซุปกระดูกหมูให้หอม ใส่เส้นข้าวเปียกสดลงต้มจนสุกใส ปรุงรสตามชอบ โรยต้นหอม ผักชี และกระเทียมเจียว",pitfall:"ไม่ล้างแป้งส่วนเกินออกจากเส้นก่อนต้ม",pair:"คู่กับกระเทียมเจียวใหม่"}
+  ]},
+  {id:"kalasin",name:"กาฬสินธุ์",zone:"middle",zoneLabel:"อีสานตอนกลาง",vibe:"ถ่านหอม · เนื้อฉ่ำ",note:"ใช้ความร้อนนิ่งจากถ่านไม้เพื่อให้ไขมันซึมเข้าเนื้อ",flavor:[70,55,75,75,85],dishes:[
+    {name:"ไก่ย่างเขาวง",servings:4,pic:2,recipe:"หมักไก่ด้วยสมุนไพรและเครื่องปรุงรสท้องถิ่น ย่างด้วยไฟถ่านจนสุกทั่วถึง หนังกรอบเนื้อฉ่ำ ทานคู่ข้าวเหนียว",pitfall:"วางไก่ชิดถ่านเกินไปในรอบแรก",pair:"คู่กับแจ่วบองและข้าวเหนียว"}
+  ]},
+  {id:"udonthani",name:"อุดรธานี",zone:"upper",zoneLabel:"อีสานตอนบน",vibe:"ผักกรอบ · ซอสถั่วละมุน",note:"บาลานซ์ระหว่างรสถั่วคั่วเข้มข้นกับความสดกรอบของผักเคียง",flavor:[55,70,70,80,90],dishes:[
+    {name:"แหนมเนือง",servings:3,pic:14,recipe:"ปั้นหมูบดปรุงรสย่างให้สุกหอม เสิร์ฟพร้อมแผ่นแป้งจุ่มน้ำ เครื่องเคียงกล้วยดิบ มะเฟือง กระเทียม พริก และน้ำจิ้มถั่ว",pitfall:"จุ่มแป้งนานเกินไปจะขาดตอนห่อ",pair:"คู่กับมะเฟืองและกระเทียมฝาน"},
+    {name:"ไข่กระทะ",servings:2,pic:15,recipe:"ทาเนยบนกระทะเล็ก ตอกไข่ลงทอดให้ไข่ขาวเซตตัว โรยหมูยอ กุนเชียง หมูสับ และต้นหอม เสิร์ฟร้อนคู่ขนมปัง",pitfall:"เปิดไฟแรงจะทำให้ก้นไหม้ก่อนไข่แดงสุก",pair:"คู่กับซอสพริกและพริกไทย"}
+  ]},
+  {id:"loei",name:"เลย",zone:"upper",zoneLabel:"อีสานตอนบน",vibe:"อุ่นละมุน · หอมสมุนไพร",note:"ซุปอุ่น ๆ ที่เหมาะกับอากาศเย็นของภูเขาและริมโขง",flavor:[50,45,70,75,75],dishes:[
+    {name:"ข้าวเปียกเส้น",servings:2,pic:13,recipe:"ต้มน้ำซุปหอมสมุนไพร ใส่เส้นข้าวเปียกและหมูสับหรือกระดูกหมู เคี่ยวจนน้ำซุปข้นเล็กน้อย โรยหอมเจียวและต้นหอม",pitfall:"คนก้นหม้อไม่ทั่วจะทำให้แป้งติดก้น",pair:"คู่กับหมูยอหั่นเต๋า"}
+  ]},
+  {id:"nongkhai",name:"หนองคาย",zone:"upper",zoneLabel:"อีสานตอนบน",vibe:"แป้งบาง · ไส้แน่น",note:"ความบางของแผ่นแป้งคือตัวชี้วัดฝีมือ",flavor:[55,65,70,75,85],dishes:[
+    {name:"ปากหม้อญวน",servings:2,pic:16,recipe:"ละลายแป้งข้าวจ้าวกับน้ำ ละเลงบนผ้าขาวบางบนหม้อน้ำเดือด ตักไส้หมูสับเห็ดหูหนูพับห่อ เสิร์ฟคู่หมูยอและน้ำจิ้ม",pitfall:"สัดส่วนน้ำต่อแป้งน้อยเกินไปจะห่อแข็ง",pair:"คู่กับถั่วงอกลวกและหอมเจียว"}
+  ]},
+  {id:"nongbualamphu",name:"หนองบัวลำภู",zone:"upper",zoneLabel:"อีสานตอนบน",vibe:"ปลาสด · แจ่วเผ็ด",note:"เน้นความสดของเนื้อปลาไม่ให้คาว",flavor:[75,75,75,85,75],dishes:[
+    {name:"ปลาน้ำจืดลวกจิ้มแจ่ว",servings:3,pic:17,recipe:"แล่เนื้อปลาน้ำจืดสดลวกในน้ำสมุนไพรเดือดจนสุกนุ่ม จัดคู่ผักสด ทานกับน้ำจิ้มแจ่วรสเปรี้ยวเผ็ด",pitfall:"ลวกปลานานเกินไปเนื้อจะยุ่ย",pair:"คู่กับผักชีลาวและแจ่วขม"}
+  ]},
+  {id:"sakonnakhon",name:"สกลนคร",zone:"upper",zoneLabel:"อีสานตอนบน",vibe:"เนื้อฉ่ำ · หอมเนยสมุนไพร",note:"พักเนื้อหลังย่างให้ฉ่ำน้ำเนื้อกระจายตัว",flavor:[45,45,70,70,90],dishes:[
+    {name:"สเต็กเนื้อโคขุนโพนยางคำ",servings:2,pic:18,recipe:"หมักสเต็กเนื้อโคขุนกับเกลือ พริกไทย และสมุนไพร ย่างบนกระทะร้อนหรือเตาถ่านตามระดับความสุก เสิร์ฟพร้อมมันฝรั่งและซอส",pitfall:"หั่นเนื้อทันทีหลังย่างจะทำให้น้ำเนื้อไหลออก",pair:"คู่กับสลัดผักสดและซอสพริกไทยดำ"}
+  ]},
+  {id:"nakhonphanom",name:"นครพนม",zone:"upper",zoneLabel:"อีสานตอนบน",vibe:"ซุปใสหอม · ริมโขง",note:"กลิ่นพริกไทยและหอมเจียวช่วยเปิดต่อมรับรสยามเช้า",flavor:[60,55,75,75,80],dishes:[
+    {name:"ก๋วยจั๊บญวนนครพนม",servings:2,pic:5,recipe:"เคี่ยวน้ำซุปกระดูกหมูให้ใสหอม ใส่เส้นสดและหมูยอ ต้มจนสุกนุ่ม ปรุงรสด้วยพริกป่นและหอมเจียว",pitfall:"ต้มหมูยอนานเกินไปจะเสียรสสัมผัส",pair:"คู่กับเล็บมือนางต้ม"}
+  ]},
+  {id:"mukdahan",name:"มุกดาหาร",zone:"upper",zoneLabel:"อีสานตอนบน",vibe:"หวานฉ่ำ · อบนุ่ม",note:"น้ำผึ้งช่วยเคลือบผิวให้เงาโดยไม่กลบกลิ่นสมุนไพร",flavor:[45,50,70,75,85],dishes:[
+    {name:"ซี่โครงหมูอบสมุนไพร",servings:3,pic:19,recipe:"หมักซี่โครงหมูกับกระเทียม รากผักชี ซอสปรุงรส และน้ำผึ้ง อบไฟอ่อนจนเนื้อนุ่มร่อนออกจากกระดูก",pitfall:"อบไฟแรงจะทำให้น้ำผึ้งไหม้ขม",pair:"คู่กับผักกาดหอมและพริกชี้ฟ้า"}
+  ]},
+  {id:"buengkan",name:"บึงกาฬ",zone:"upper",zoneLabel:"อีสานตอนบน",vibe:"นึ่งสมุนไพร · สดสะอาด",note:"ใช้กลิ่นสมุนไพรดับคาวตามธรรมชาติ",flavor:[70,70,80,90,75],dishes:[
+    {name:"ปลาน้ำโขงนึ่งแจ่ว",servings:3,pic:20,recipe:"ทำความสะอาดปลาน้ำโขงยัดตะไคร้และใบมะกรูด นำไปนึ่งจนสุกหอม เสิร์ฟคู่แจ่วปลาร้าหรือแจ่วบอง",pitfall:"เปิดฝาหม้อนึ่งบ่อยเกินไปจะทำให้นึ่งสุกช้า",pair:"คู่กับกะหล่ำปลีนึ่งและข้าวเหนียว"}
+  ]}
+];
+
+const AXES=["เผ็ด","เปรี้ยว","นัว/เค็ม","สมุนไพร","เท็กซ์เจอร์"];
+let zone="all",mode="prose",scale=1,focus=false;
+const checkedSteps=new Set();
+let timerSec=0,timerId=null;
+
+function goBackLink(e){
+  if(document.referrer && new URL(document.referrer).origin === window.location.origin){
+    e.preventDefault();
+    history.back();
+  }
+}
+
+const menuToggle=document.getElementById("menuToggle"),mainMenu=document.getElementById("mainMenu");
+function toggleMenu(){const o=mainMenu.classList.toggle("show");menuToggle.classList.toggle("active",o);menuToggle.setAttribute("aria-expanded",o)}
+function closeMenu(){mainMenu.classList.remove("show");menuToggle.classList.remove("active");menuToggle.setAttribute("aria-expanded","false")}
+document.addEventListener("click",e=>{if(!mainMenu.contains(e.target)&&!menuToggle.contains(e.target))closeMenu()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+
+function setZone(z,el){zone=z;document.querySelectorAll("#zoneChips .chip").forEach(c=>c.classList.remove("active"));el.classList.add("active");render()}
+function setMode(m){mode=m;document.getElementById("mProse").classList.toggle("active",m==="prose");document.getElementById("mSteps").classList.toggle("active",m==="steps");render()}
+function setScale(s,el){scale=s;document.querySelectorAll(".scale-btn").forEach(b=>b.classList.remove("active"));el.classList.add("active");render()}
+function toggleFocus(){focus=!focus;document.body.classList.toggle("cook-focus",focus);document.getElementById("focusBtn").classList.toggle("on",focus)}
+
+function renderTimer(){
+  const m=String(Math.floor(timerSec/60)).padStart(2,"0");
+  const s=String(timerSec%60).padStart(2,"0");
+  document.getElementById("timerDisplay").textContent=`${m}:${s}`;
+}
+function startTimer(sec){clearInterval(timerId);timerSec=sec;renderTimer();timerId=setInterval(()=>{if(timerSec>0){timerSec--;renderTimer()}else{clearInterval(timerId);alert("ครบเวลาที่จับไว้ในครัวแล้ว!")}},1000)}
+function resetTimer(){clearInterval(timerId);timerSec=0;renderTimer()}
+
+function printProvince(id){
+  document.querySelectorAll(".prov-section").forEach(el=>el.classList.remove("print-target"));
+  document.getElementById("prov-"+id)?.classList.add("print-target");
+  window.print();
+}
+
+function toggleStep(key,el){
+  if(checkedSteps.has(key))checkedSteps.delete(key);else checkedSteps.add(key);
+  el.classList.toggle("done",checkedSteps.has(key));
+}
+function splitSteps(text){return text.split(/(?=\s*(?:แล้ว|ก่อน|ใส่|ปรุง|ต้ม|เคี่ยว|ย่าง|หมัก|ลวก|อบ|เสิร์ฟ))/).map(s=>s.trim()).filter(Boolean)}
+
+function filtered(){
+  const q=(document.getElementById("q")?.value||"").trim().toLowerCase();
+  return codex.filter(p=>{
+    const okZ=zone==="all"||p.zone===zone;
+    const hay=[p.name,p.zoneLabel,p.vibe,p.note,...p.dishes.flatMap(d=>[d.name,d.recipe,d.pitfall,d.pair])].join(" ").toLowerCase();
+    return okZ&&(!q||hay.includes(q));
+  });
+}
+
+function jumpRandom(){
+  const pool=filtered();
+  if(!pool.length)return;
+  const pick=pool[Math.floor(Math.random()*pool.length)];
+  document.getElementById("prov-"+pick.id)?.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function renderRail(){document.getElementById("rail").innerHTML=codex.map(p=>`<a href="#prov-${p.id}">${p.name}</a>`).join("")}
+
+function render(){
+  const items=filtered();
+  const main=document.getElementById("codexMain");
+  if(!items.length){main.innerHTML='<div class="empty">ไม่พบจังหวัด ชื่ออาหาร หรือวิธีทำที่ตรงกับคำค้นหา</div>';return}
+
+  main.innerHTML=items.map(p=>`
+    <section class="prov-section" id="prov-${p.id}" data-prov="${p.name}">
+      <div class="prov-top">
+        <div>
+          <h2 class="prov-name">${p.name}</h2>
+          <p class="prov-note">${p.note}</p>
+        </div>
+        <div class="prov-tags">
+          <span class="tag-zone">${p.zoneLabel}</span>
+          <span class="tag-vibe">${p.vibe}</span>
+          <button type="button" class="btn-print" onclick="printProvince('${p.id}')">พิมพ์สูตร</button>
+        </div>
+      </div>
+
+      <div class="radar-box">
+        ${p.flavor.map((val,i)=>`
+          <div class="meter">
+            <span>${AXES[i]} ${val}%</span>
+            <div class="meter-bar"><div class="meter-fill" style="width:${val}%"></div></div>
+          </div>
+        `).join("")}
+      </div>
+
+      <div class="popular-title">อาหารยอดนิยม</div>
+      <div class="dish-list">
+        ${p.dishes.map((d,di)=>{
+          const src=`${d.pic}.png`;
+          const steps=splitSteps(d.recipe);
+          const body=mode==="steps"
+            ?`<ol class="recipe-steps">${steps.map((st,i)=>{
+                const key=`${p.id}-${di}-${i}`;
+                const done=checkedSteps.has(key)?"done":"";
+                return `<li class="${done}" onclick="toggleStep('${key}',this)"><span class="step-dot">${i+1}</span><span>${st}</span></li>`;
+              }).join("")}</ol>`
+            :`<p class="recipe-prose">${d.recipe}</p>`;
+          return `
+            <article class="dish-card">
+              <div class="dish-head">
+                <h3 class="dish-name">${d.name}</h3>
+                <div class="dish-meta">
+                  <span class="file-chip">${d.pic}.png</span>
+                  <span class="dish-yield">สัดส่วนประมาณ ${d.servings*scale} ที่</span>
+                </div>
+              </div>
+              <div class="dish-photo-wrap">
+                <img class="dish-photo" src="${src}" alt="${d.name}" loading="lazy">
+              </div>
+              <div class="sub-label">รายละเอียดการทำ</div>
+              ${body}
+              <div class="dish-foot">
+                <div class="callout"><strong>จุดพลาดที่ต้องระวัง:</strong> ${d.pitfall}</div>
+                <div class="pairing"><strong>คู่เคียงแนะนำ:</strong> ${d.pair}</div>
+              </div>
+            </article>
+          `;
+        }).join("")}
+      </div>
+    </section>
+  `).join("");
+}
+
+window.addEventListener("scroll",()=>{
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  document.getElementById("progressBar").style.width=(h>0?(window.scrollY/h)*100:0)+"%";
+  const secs=[...document.querySelectorAll(".prov-section")];
+  const current=secs.find(s=>{const r=s.getBoundingClientRect();return r.top<=160&&r.bottom>160})||secs[0];
+  if(current)document.getElementById("liveProv").textContent=current.dataset.prov;
+},{passive:true});
+
+renderRail();
+render();
+</script>
+</body>
+</html>

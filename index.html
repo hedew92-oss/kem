@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRAVEL GO | เที่ยวอีสาน</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#347a55;--dark:#183d2b;--light:#f1f7f2;--cream:#fbfdf9}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Prompt',sans-serif;scroll-behavior:smooth}
+body{background:var(--cream);color:#26372c}
+nav{position:sticky;top:0;z-index:1000;background:white;padding:13px 7%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px #00000012}
+.logo{font-size:23px;font-weight:700;color:var(--green);text-decoration:none}
+.menu-toggle{width:44px;height:44px;border:0;border-radius:12px;background:var(--dark);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;cursor:pointer;transition:.2s}
+.menu-toggle:hover{background:var(--green)}
+.menu-toggle span{width:22px;height:2.5px;background:white;border-radius:5px;transition:.25s}
+.menu-toggle.active span:nth-child(1){transform:translateY(8.5px) rotate(45deg)}
+.menu-toggle.active span:nth-child(2){opacity:0}
+.menu-toggle.active span:nth-child(3){transform:translateY(-8.5px) rotate(-45deg)}
+.menu{position:absolute;top:calc(100% + 8px);right:7%;width:220px;background:white;border-radius:15px;padding:10px;box-shadow:0 8px 28px #00000020;display:flex;flex-direction:column;gap:3px;opacity:0;visibility:hidden;transform:translateY(-10px);transition:.22s ease}
+.menu.show{opacity:1;visibility:visible;transform:translateY(0)}
+.menu a{display:block;padding:12px 15px;border-radius:9px;color:#34483b;text-decoration:none;font-size:14px}
+.menu a:hover{background:var(--light);color:var(--green)}
+.hero{min-height:520px;background:linear-gradient(#102d2266,#102d2290),url("images/hero.jpg");background-size:cover;background-position:center;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:white;padding:45px 20px;position:relative}
+.hero::before{content:"";position:absolute;inset:18px;border:1px solid #f5d98b80;border-radius:18px;pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:850px;width:100%}
+.hero h1{font-size:clamp(36px,7vw,62px);font-weight:700;line-height:1.3;color:#ffe29a;text-shadow:0 4px 15px #00000080;margin-bottom:12px}
+.hero-brand{font-size:19px;font-weight:600;letter-spacing:5px;color:white;margin-bottom:12px}
+.hero p{font-size:16px;margin-bottom:28px;color:white;text-shadow:0 2px 8px #00000080}
+.search{display:flex;width:min(500px,100%);background:white;border-radius:40px;overflow:hidden;padding:5px;margin:auto}
+.search input{flex:1;min-width:0;border:0;outline:0;padding:12px 18px;font-size:14px}
+.search button{border:0;background:var(--green);color:white;padding:10px 22px;border-radius:30px;cursor:pointer}
+.search-results{width:min(700px,100%);margin:22px auto 0}
+.search-results h3{margin-bottom:12px;font-size:17px}
+.provinces{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.province{display:inline-block;background:white;border:1px solid #dce9df;border-radius:30px;padding:7px 13px;color:var(--dark);font-size:12px;text-decoration:none}
+.search-empty{width:100%;text-align:center;padding:10px 14px;border-radius:20px;background:#ffffffd9;color:#34483b;font-size:13px}
+section{padding:65px 8%}
+.section-title{text-align:center;margin-bottom:30px}
+.section-title h2{font-size:28px;color:var(--dark)}
+.section-title p{color:#718076;font-size:14px;margin-top:7px}
+.categories{display:flex;flex-direction:column;gap:15px;max-width:900px;margin:auto}
+.category{display:flex;align-items:center;width:100%;min-height:115px;background:white;border-radius:15px;overflow:hidden;border:2px solid transparent;text-decoration:none;box-shadow:0 3px 12px #0000000b;transition:.25s}
+.category:hover{border-color:var(--green);transform:translateX(5px)}
+.category img{width:150px;height:115px;object-fit:cover}
+.category p{font-size:17px;font-weight:600;margin-left:20px;color:var(--dark)}
+.category::after{content:"›";font-size:30px;color:var(--green);margin-left:auto;margin-right:25px}
+.feature{display:flex;align-items:center;gap:35px;max-width:1000px;margin:auto}
+.feature img{width:50%;height:280px;object-fit:cover;border-radius:20px}
+.feature-text{flex:1}
+.feature-text h2{color:var(--dark);font-size:26px;margin-bottom:12px}
+.feature-text p{color:#68776d;line-height:1.9;font-size:14px}
+.weather-section{background:var(--light);text-align:center}
+.weather-link{display:inline-block;margin-top:20px;padding:13px 30px;border-radius:30px;background:var(--green);color:white;text-decoration:none}
+.weather-link:hover{background:var(--dark)}
+.favorite{text-align:center;background:white}
+.fav-grid{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;text-align:left}
+.fav-card{position:relative;background:var(--cream);border:1px solid #d7e6da;border-radius:16px;padding:18px 52px 18px 18px;box-shadow:0 3px 12px #00000008;transition:.2s;cursor:pointer}
+.fav-card:hover{border-color:var(--green)}
+.fav-title{font-size:16px;font-weight:600;color:var(--dark);margin-bottom:4px}
+.fav-sub{font-size:13px;color:#68776d;margin-bottom:10px}
+.fav-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.fav-go{display:inline-block;font-size:13px;color:var(--green);font-weight:500;text-decoration:none;background:none;border:0;padding:0;cursor:pointer}
+.fav-go:hover{text-decoration:underline}
+.circle-star{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:1.5px solid #cbd9cf;background:white;color:#8b9c91;font-size:17px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.circle-star.active{background:#f5b82e;border-color:#e09f12;color:white}
+.fav-empty{grid-column:1/-1;text-align:center;padding:24px;border-radius:14px;background:var(--light);color:#68776d;font-size:14px}
+
+.place-detail-panel{max-width:900px;margin:22px auto 0;background:var(--light);border:1px solid #cfe0d3;border-radius:18px;padding:20px 22px;text-align:left;display:none}
+.place-detail-panel.show{display:block}
+.place-detail-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px}
+.place-detail-title{font-size:20px;font-weight:700;color:var(--dark)}
+.place-detail-loc{font-size:13px;color:var(--green);font-weight:500;margin-bottom:10px}
+.place-detail-desc{font-size:14px;color:#3d5244;line-height:1.75;margin-bottom:12px}
+.place-detail-meta{font-size:13px;color:#587262;margin-bottom:14px}
+.place-detail-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.detail-btn{padding:9px 16px;border-radius:10px;font-size:13.5px;font-weight:600;cursor:pointer;border:0;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.detail-btn-primary{background:var(--green);color:white}
+.detail-btn-primary:hover{background:var(--dark)}
+.detail-btn-star{background:white;color:#556b5d;border:1px solid #c7d8cb}
+.detail-btn-star.active{background:#fff4d2;color:#9b6900;border-color:#f0c349}
+.detail-close-btn{background:#e3ece5;color:#2c4234;border:0;border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer}
+
+footer{background:var(--dark);color:white;text-align:center;padding:25px 15px;font-size:13px}
+.floating-fav-wrap{position:fixed;right:22px;bottom:28px;z-index:999;touch-action:none;user-select:none}
+.floating-fav-btn{position:relative;width:62px;height:62px;border-radius:50%;border:2px solid #ffe07d;background:linear-gradient(135deg,#f8be24,#e3930b);color:white;font-size:28px;display:flex;align-items:center;justify-content:center;cursor:grab;box-shadow:0 10px 24px #183d2b3b,0 0 0 4px #f8be242e;transition:transform .2s}
+.floating-fav-btn.pop{animation:popBadge .3s ease}
+@keyframes popBadge{0%{transform:scale(1)}50%{transform:scale(1.16)}100%{transform:scale(1)}}
+.fav-badge{position:absolute;top:-4px;right:-4px;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:#e53935;color:white;border:2px solid white;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.confirm-backdrop{position:fixed;inset:0;background:#0e241866;backdrop-filter:blur(2px);z-index:1100;display:none;align-items:center;justify-content:center;padding:18px}
+.confirm-backdrop.show{display:flex}
+.confirm-box{width:min(360px,100%);background:white;border:1px solid #cce3d1;border-radius:20px;padding:24px 22px;text-align:center;box-shadow:0 18px 40px #102b1c40;color:#1f3d2b}
+.confirm-icon{width:52px;height:52px;margin:0 auto 12px;border-radius:50%;background:linear-gradient(135deg,#ffe27a,#f5ae1c);color:white;font-size:26px;display:flex;align-items:center;justify-content:center}
+.confirm-title{font-size:19px;font-weight:700;margin:0 0 6px;color:var(--dark)}
+.confirm-desc{font-size:14px;color:#587262;margin:0 0 20px}
+.confirm-actions{display:flex;gap:10px;justify-content:center}
+.btn-choice{flex:1;padding:11px 16px;border-radius:12px;font-family:inherit;font-size:14.5px;font-weight:600;cursor:pointer;border:0}
+.btn-yes{background:linear-gradient(135deg,#246b45,#3c915b);color:white}
+.btn-no{background:#eef4f0;color:#355241;border:1px solid #c9dcd0}
+@media(max-width:650px){
+nav{padding:10px 6%}.logo{font-size:21px}.menu{right:6%;width:210px}
+.hero{min-height:500px;padding:40px 20px}
+.hero h1{font-size:38px}.hero p{font-size:14px}
+section{padding:45px 6%}.category{min-height:95px}.category img{width:115px;height:95px}
+.category p{font-size:14px;margin-left:13px}.category::after{margin-right:15px}
+.feature{flex-direction:column}.feature img{width:100%;height:220px}
+.feature-text h2{font-size:22px}.floating-fav-btn{width:56px;height:56px;font-size:25px}
+}
+</style>
+</head>
+<body>
+<nav>
+<a href="#home" class="logo">TRAVEL GO</a>
+<button type="button" class="menu-toggle" id="menuToggle" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mainMenu" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+<div class="menu" id="mainMenu">
+<a href="#home" onclick="closeMenu()">หน้าแรก</a>
+<a href="#categories" onclick="closeMenu()">หมวดหมู่</a>
+<a href="#searchInput" onclick="closeMenu()">จังหวัด</a>
+<a href="#favorites" onclick="closeMenu()">รายการโปรด</a>
+<a href="weather.html" onclick="closeMenu()">สภาพอากาศ</a>
+</div>
+</nav>
+<header class="hero" id="home">
+<div class="hero-content">
+<h1>เปิดประตูสู่อีสาน</h1>
+<div class="hero-brand">TRAVEL GO</div>
+<p>ออกเดินทางไปค้นพบความสวยงามและเสน่ห์ของภาคอีสาน</p>
+<div class="search"><input id="searchInput" type="text" placeholder="ค้นหาชื่อจังหวัด..." oninput="searchProvince()"><button type="button" onclick="searchProvince()">ค้นหา</button></div>
+<div class="search-results"><h3>จังหวัดในภาคอีสาน</h3><div class="provinces" id="provinceList">
+<a class="province" href="korat.html" data-aliases="โคราช">นครราชสีมา</a><a class="province" href="buriram.html">บุรีรัมย์</a><a class="province" href="surin.html">สุรินทร์</a><a class="province" href="sisaket.html">ศรีสะเกษ</a><a class="province" href="ubon.html">อุบลราชธานี</a><a class="province" href="yasothon.html">ยโสธร</a><a class="province" href="chaiyaphum.html">ชัยภูมิ</a><a class="province" href="amnatcharoen.html">อำนาจเจริญ</a><a class="province" href="nongbualamphu.html">หนองบัวลำภู</a><a class="province" href="khonkaen.html">ขอนแก่น</a><a class="province" href="udonthani.html">อุดรธานี</a><a class="province" href="loei.html">เลย</a><a class="province" href="nongkhai.html">หนองคาย</a><a class="province" href="mahasarakham.html">มหาสารคาม</a><a class="province" href="roiet.html">ร้อยเอ็ด</a><a class="province" href="kalasin.html">กาฬสินธุ์</a><a class="province" href="sakonnakhon.html">สกลนคร</a><a class="province" href="nakhonphanom.html">นครพนม</a><a class="province" href="mukdahan.html">มุกดาหาร</a><a class="province" href="buengkan.html">บึงกาฬ</a>
+</div></div>
+</div>
+</header>
+<section id="categories">
+<div class="section-title"><h2>หมวดหมู่การท่องเที่ยว</h2><p>เลือกประเภทการท่องเที่ยวที่สนใจ</p></div>
+<div class="categories">
+<a class="category" href="mountain.html"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=500" alt="ภูเขา"><p>ภูเขาและอุทยาน</p></a>
+<a class="category" href="ancient.html"><img src="https://images.unsplash.com/photo-1603565816030-6b389eeb23cb?w=500" alt="โบราณสถาน"><p>โบราณสถาน</p></a>
+<a class="category" href="nature.html"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=500" alt="ธรรมชาติ"><p>แหล่งท่องเที่ยวธรรมชาติ</p></a>
+<a class="category" href="waterfall.html"><img src="https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?w=500" alt="น้ำตก"><p>น้ำตก</p></a>
+<a class="category" href="family.html"><img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=500" alt="ครอบครัว"><p>ท่องเที่ยวแบบครอบครัว</p></a>
+<a class="category" href="food.html"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500" alt="อาหาร"><p>อาหารขึ้นชื่อ</p></a>
+</div>
+</section>
+<section>
+<div class="feature"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=900" alt="ธรรมชาติ"><div class="feature-text"><h2>เปิดประสบการณ์เที่ยวอีสาน</h2><p>ภาคตะวันออกเฉียงเหนือมีสถานที่ท่องเที่ยวที่หลากหลาย ทั้งธรรมชาติ ภูเขา น้ำตก วัฒนธรรม และอาหารท้องถิ่น มาร่วมค้นพบเสน่ห์ของภาคอีสานไปด้วยกัน</p></div></div>
+</section>
+<section class="weather-section">
+<div class="section-title"><h2>สภาพอากาศภาคอีสาน</h2><p>ตรวจสอบสภาพอากาศของจังหวัดต่าง ๆ ก่อนออกเดินทาง</p><a href="weather.html" class="weather-link">ดูสภาพอากาศ</a></div>
+</section>
+<section class="favorite" id="favorites">
+<div class="section-title"><h2>รายการโปรด</h2><p>พื้นที่สำหรับรวบรวมสถานที่ท่องเที่ยวที่สนใจ กดดูรายละเอียดได้ทันทีแม้ยังไม่บันทึก</p></div>
+<div class="fav-grid" id="favGrid"></div>
+<div class="place-detail-panel" id="placeDetailPanel" aria-live="polite">
+  <div class="place-detail-top">
+    <div>
+      <div class="place-detail-title" id="detailTitle"></div>
+      <div class="place-detail-loc" id="detailLoc"></div>
+    </div>
+    <button type="button" class="detail-close-btn" onclick="closePlaceDetail()">ปิด</button>
+  </div>
+  <p class="place-detail-desc" id="detailDesc"></p>
+  <div class="place-detail-meta" id="detailMeta"></div>
+  <div class="place-detail-actions">
+    <button type="button" class="detail-btn detail-btn-star" id="detailStarBtn"></button>
+    <a class="detail-btn detail-btn-primary" id="detailPageLink" href="#favorites">เปิดหน้าเต็ม →</a>
+  </div>
+</div>
+</section>
+<footer><p>TRAVEL GO | เว็บไซต์แนะนำการท่องเที่ยวภาคอีสาน</p></footer>
+<div class="floating-fav-wrap" id="floatingFavWrap"><button type="button" class="floating-fav-btn" id="floatingFavBtn" aria-label="รายการโปรด" title="ลากย้ายตำแหน่ง หรือกดเพื่อเปิดดูรายการโปรด">★<span class="fav-badge" id="favBadge">0</span></button></div>
+<div class="confirm-backdrop" id="confirmModal" onclick="handleBackdropClick(event)"><div class="confirm-box" role="dialog" aria-modal="true" aria-labelledby="confirmTitle"><div class="confirm-icon">★</div><h3 class="confirm-title" id="confirmTitle">ดูรายการโปรดหรือไม่?</h3><p class="confirm-desc" id="confirmDesc"></p><div class="confirm-actions"><button type="button" class="btn-choice btn-yes" onclick="confirmGoFavorites(true)">ใช่</button><button type="button" class="btn-choice btn-no" onclick="confirmGoFavorites(false)">ไม่</button></div></div></div>
+<script>
+const FAVORITES_KEY="travelgo_favorites_v1";
+const FAVORITES_META_KEY="travelgo_favorites_meta_v1";
+const menuToggle=document.getElementById("menuToggle"),mainMenu=document.getElementById("mainMenu");
+function toggleMenu(){const isOpen=mainMenu.classList.toggle("show");menuToggle.classList.toggle("active",isOpen);menuToggle.setAttribute("aria-expanded",isOpen);menuToggle.setAttribute("aria-label",isOpen?"ปิดเมนู":"เปิดเมนู")}
+function closeMenu(){mainMenu.classList.remove("show");menuToggle.classList.remove("active");menuToggle.setAttribute("aria-expanded","false");menuToggle.setAttribute("aria-label","เปิดเมนู")}
+document.addEventListener("click",e=>{if(!mainMenu.contains(e.target)&&!menuToggle.contains(e.target))closeMenu()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeMenu();closePlaceDetail();confirmGoFavorites(false)}});
+
+const catalogPlaces={
+"yamo":{name:"อนุสาวรีย์ท้าวสุรนารี (ลานย่าโม)",location:"อ.เมืองนครราชสีมา · ต.ในเมือง",href:"korat-mueang-1-1.html",description:"แลนด์มาร์กสำคัญใจกลางเมืองนครราชสีมา จุดเคารพสักการะและศูนย์รวมบรรยากาศเมืองโคราชที่คึกคักทั้งกลางวันและกลางคืน",highlight:"อนุสาวรีย์ท้าวสุรนารี · ลานกิจกรรมใจกลางเมือง · ใกล้ร้านอาหารและย่านเมืองเก่า"},
+"pratu-chumphon":{name:"ประตูชุมพล",location:"อ.เมืองนครราชสีมา · ต.ในเมือง",href:"korat-mueang-1-2.html",description:"ประตูเมืองโบราณคู่บ้านคู่เมืองนครราชสีมา มีความเชื่อเรื่องการลอดประตูเพื่อความเป็นสิริมงคลและการเดินทาง",highlight:"สถาปัตยกรรมประตูเมืองเก่า · แลนด์มาร์กประวัติศาสตร์โคราช"},
+"wat-phra-narai":{name:"วัดพระนารายณ์มหาราช วรมหาวิหาร",location:"อ.เมืองนครราชสีมา · ต.ในเมือง",href:"korat-mueang-1-3.html",description:"วัดเก่าแก่สำคัญในเขตตัวเมืองนครราชสีมา โดดเด่นด้วยศิลปกรรมและบรรยากาศสงบร่มรื่นเหมาะแก่การไหว้พระทำบุญ",highlight:"พระอุโบสถและโบราณวัตถุสำคัญ · วัดเก่าแก่คู่เมืองโคราช"},
+"wat-phayap":{name:"วัดพายัพ พระอารามหลวง",location:"อ.เมืองนครราชสีมา · ต.ในเมือง",href:"korat-mueang-1-4.html",description:"พระอารามหลวงเก่าแก่ในตัวเมืองนครราชสีมา มีความสำคัญทางประวัติศาสตร์และวัฒนธรรมท้องถิ่น",highlight:"ศาสนสถานสำคัญ · บรรยากาศร่มรื่นในย่านในเมือง"},
+"wat-sutthachinda":{name:"วัดสุทธจินดาวรวิหาร",location:"อ.เมืองนครราชสีมา · ต.ในเมือง",href:"korat-mueang-1-5.html",description:"วัดเก่าแก่สำคัญริมลำตะคองในเขตเมืองนครราชสีมา สงบเงียบและมีคุณค่าทางประวัติศาสตร์",highlight:"วัดเก่าแก่คู่เมือง · บรรยากาศสงบใกล้ลำตะคอง"},
+"wat-bueng":{name:"วัดบึง พระอารามหลวง",location:"อ.เมืองนครราชสีมา · ต.ในเมือง",href:"korat-mueang-1-6.html",description:"วัดเก่าแก่ที่อยู่คู่เมืองนครราชสีมามายาวนาน เหมาะสำหรับการเยี่ยมชมศิลปวัฒนธรรมและไหว้พระขอพร",highlight:"พระอารามหลวงเก่าแก่ · งานศิลปะและสถาปัตยกรรมดั้งเดิม"},
+"wat-sala-loi":{name:"วัดศาลาลอย",location:"อ.เมืองนครราชสีมา · ต.ในเมือง",href:"korat-mueang-1-7.html",description:"วัดที่เกี่ยวข้องกับท้าวสุรนารีและมีความโดดเด่นด้านรูปแบบสถาปัตยกรรมเรือสำเภาอันเป็นเอกลักษณ์",highlight:"โบสถ์ทรงเรือสำเภา · สถานที่สักการะสำคัญของชาวโคราช"},
+"city-pillar-korat":{name:"ศาลหลักเมืองนครราชสีมา",location:"อ.เมืองนครราชสีมา · ต.ในเมือง",href:"korat-mueang-1-8.html",description:"สถานที่ศักดิ์สิทธิ์ประจำจังหวัดนครราชสีมา ที่ชาวเมืองและนักท่องเที่ยวนิยมมากราบสักการะเพื่อความเป็นสิริมงคล",highlight:"เสาหลักเมือง · จุดเริ่มต้นไหว้พระขอพรในตัวเมืองโคราช"},
+"korat-art-museum":{name:"หอศิลป์โคราช (Korat Art Museum)",location:"อ.เมืองนครราชสีมา · ต.ในเมือง",href:"korat-mueang-1-9.html",description:"พื้นที่จัดแสดงงานศิลปะร่วมสมัยและผลงานของศิลปินในภูมิภาค เหมาะสำหรับผู้ที่สนใจงานศิลป์และวัฒนธรรม",highlight:"นิทรรศการศิลปะหมุนเวียน · พื้นที่สร้างสรรค์ในเมืองโคราช"},
+"korat-city-museum":{name:"พิพิธภัณฑ์เมืองนครราชสีมา",location:"อ.เมืองนครราชสีมา · ต.ในเมือง",href:"korat-mueang-1-10.html",description:"แหล่งเรียนรู้เรื่องราวความเป็นมา วิถีชีวิต และพัฒนาการของเมืองนครราชสีมาตั้งแต่อดีตจนถึงปัจจุบัน",highlight:"นิทรรศการประวัติศาสตร์เมืองโคราช · เหมาะกับการเรียนรู้แบบครอบครัว"},
+"suan-suranaree":{name:"สวนสุรนารี",location:"อ.เมืองนครราชสีมา · ต.ในเมือง",href:"korat-mueang-1-11.html",description:"พื้นที่สีเขียวและสวนพักผ่อนในตัวเมืองนครราชสีมา เหมาะสำหรับเดินเล่น พักผ่อน หรือทำกิจกรรมกลางแจ้งยามเย็น",highlight:"พื้นที่สีเขียวใจกลางเมือง · บรรยากาศผ่อนคลายเหมาะกับการพักผ่อน"},
+"old-market-korat":{name:"ตลาดเก่า 100 ปี ย่านเมืองเก่าโคราช",location:"อ.เมืองนครราชสีมา · ต.ในเมือง",href:"korat-mueang-1-12.html",description:"ย่านการค้าและชุมชนเก่าแก่ที่สะท้อนกลิ่นอายวิถีชีวิตดั้งเดิม อาหารท้องถิ่น และร้านค้าเก่าแก่ของโคราช",highlight:"สตรีทฟู้ดและของกินท้องถิ่น · บรรยากาศย่านเมืองเก่า"}
+};
+
+let activeDetailId=null;
+
+function isSafeHref(href){
+  if(typeof href!=="string"||!href.trim())return false;
+  if(href.startsWith("#"))return true;
+  try{
+    const parsed=new URL(href,window.location.href);
+    return parsed.protocol==="http:"||parsed.protocol==="https:";
+  }catch(e){return false}
+}
+
+function getFavIds(){try{const raw=JSON.parse(localStorage.getItem(FAVORITES_KEY)||"[]");return Array.isArray(raw)?raw.filter(id=>typeof id==="string"&&id.trim()):[]}catch(e){return[]}}
+function setFavIds(ids){localStorage.setItem(FAVORITES_KEY,JSON.stringify(ids))}
+function getFavMeta(){try{const raw=JSON.parse(localStorage.getItem(FAVORITES_META_KEY)||"{}");return raw&&typeof raw==="object"&&!Array.isArray(raw)?raw:{}}catch(e){return{}}}
+function setFavMeta(meta){localStorage.setItem(FAVORITES_META_KEY,JSON.stringify(meta))}
+
+function resolvePlaceData(id,customMeta=null){
+  const catalogItem=catalogPlaces[id]||null;
+  const storedMeta=getFavMeta()[id];
+  const metaItem=(customMeta&&typeof customMeta==="object")?customMeta:(storedMeta&&typeof storedMeta==="object"?storedMeta:null);
+  const name=(catalogItem&&catalogItem.name)||(metaItem&&metaItem.name)||id;
+  const location=(catalogItem&&catalogItem.location)||(metaItem&&metaItem.location)||"ภาคตะวันออกเฉียงเหนือ";
+  const candidateHref=(catalogItem&&catalogItem.href)||(metaItem&&metaItem.href)||"#favorites";
+  const href=isSafeHref(candidateHref)?candidateHref:"#favorites";
+  const description=(catalogItem&&catalogItem.description)||(metaItem&&metaItem.description)||`ข้อมูลสถานที่ท่องเที่ยว ${name} ในพื้นที่ ${location} สามารถดูรายละเอียดเบื้องต้นหรือเปิดหน้าเต็มได้ทันที`;
+  const highlight=(catalogItem&&catalogItem.highlight)||(metaItem&&metaItem.highlight)||"สถานที่ท่องเที่ยวแนะนำในภาคอีสาน";
+  return{id,name,location,href,description,highlight};
+}
+
+function updateBadge(animate=false){const badge=document.getElementById("favBadge"),btn=document.getElementById("floatingFavBtn");if(badge)badge.textContent=getFavIds().length;if(animate&&btn){btn.classList.remove("pop");void btn.offsetWidth;btn.classList.add("pop")}}
+
+function syncDetailStarButton(id){
+  const starBtn=document.getElementById("detailStarBtn");
+  if(!starBtn||!id)return;
+  const isFav=getFavIds().includes(id);
+  starBtn.classList.toggle("active",isFav);
+  starBtn.textContent=isFav?"★ บันทึกในรายการโปรดแล้ว":"☆ บันทึกลงรายการโปรด";
+  starBtn.onclick=()=>toggleFavoriteOnHome(id,{scrollToFav:false});
+}
+
+function openPlaceDetail(id,customMeta=null,scrollToPanel=false){
+  const place=resolvePlaceData(id,customMeta);
+  activeDetailId=place.id;
+  const panel=document.getElementById("placeDetailPanel");
+  if(!panel)return;
+  document.getElementById("detailTitle").textContent=place.name;
+  document.getElementById("detailLoc").textContent=place.location;
+  document.getElementById("detailDesc").textContent=place.description;
+  document.getElementById("detailMeta").textContent=`จุดเด่น: ${place.highlight}`;
+  const pageLink=document.getElementById("detailPageLink");
+  pageLink.href=place.href;
+  pageLink.style.display=place.href&&place.href!=="#favorites"?"inline-flex":"none";
+  syncDetailStarButton(place.id);
+  panel.classList.add("show");
+  if(scrollToPanel){
+    panel.scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
+}
+
+function closePlaceDetail(){
+  activeDetailId=null;
+  const panel=document.getElementById("placeDetailPanel");
+  if(panel)panel.classList.remove("show");
+}
+
+function scrollToFavoritesSection(){
+  const sec=document.getElementById("favorites");
+  if(sec)sec.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function toggleFavoriteOnHome(id,options={}){
+  const{scrollToFav=true,customMeta=null}=options;
+  const ids=getFavIds();
+  const idx=ids.indexOf(id);
+  let added=false;
+  if(idx>-1){
+    ids.splice(idx,1);
+    const meta=getFavMeta();
+    delete meta[id];
+    setFavMeta(meta);
+  }else{
+    ids.push(id);
+    added=true;
+    if(customMeta&&typeof customMeta==="object"){
+      const meta=getFavMeta();
+      meta[id]={...(meta[id]||{}),...customMeta};
+      setFavMeta(meta);
+    }
+  }
+  setFavIds(ids);
+  updateBadge(true);
+  renderFavorites();
+  if(activeDetailId===id){
+    syncDetailStarButton(id);
+  }
+  if(added&&scrollToFav){
+    scrollToFavoritesSection();
+  }
+}
+
+function renderFavorites(){
+  const grid=document.getElementById("favGrid");
+  if(!grid)return;
+  const ids=getFavIds();
+  if(!ids.length){grid.innerHTML='<div class="fav-empty">ยังไม่มีรายการโปรดที่บันทึกไว้</div>';return}
+  grid.innerHTML="";
+  ids.forEach(id=>{
+    const place=resolvePlaceData(id);
+
+    const card=document.createElement("div");
+    card.className="fav-card";
+    card.addEventListener("click",()=>openPlaceDetail(id,null,true));
+
+    const starBtn=document.createElement("button");
+    starBtn.type="button";
+    starBtn.className="circle-star active";
+    starBtn.setAttribute("aria-label",`นำออกจากรายการโปรด: ${place.name}`);
+    starBtn.textContent="★";
+    starBtn.addEventListener("click",e=>{e.stopPropagation();toggleFavoriteOnHome(id,{scrollToFav:false})});
+
+    const titleEl=document.createElement("div");
+    titleEl.className="fav-title";
+    titleEl.textContent=place.name;
+
+    const locEl=document.createElement("div");
+    locEl.className="fav-sub";
+    locEl.textContent=place.location;
+
+    const actionsEl=document.createElement("div");
+    actionsEl.className="fav-actions";
+
+    const detailBtn=document.createElement("button");
+    detailBtn.type="button";
+    detailBtn.className="fav-go";
+    detailBtn.textContent="ดูรายละเอียด →";
+    detailBtn.addEventListener("click",e=>{e.stopPropagation();openPlaceDetail(id,null,true)});
+
+    actionsEl.append(detailBtn);
+    card.append(starBtn,titleEl,locEl,actionsEl);
+    grid.appendChild(card);
+  });
+}
+
+function openConfirmModal(){const count=getFavIds().length;document.getElementById("confirmDesc").textContent=`คุณบันทึกรายการโปรดไว้ ${count} รายการ ต้องการดูรายการโปรดใช่ไหม`;document.getElementById("confirmModal").classList.add("show")}
+function confirmGoFavorites(go){document.getElementById("confirmModal").classList.remove("show");if(go){scrollToFavoritesSection()}}
+function handleBackdropClick(e){if(e.target.id==="confirmModal")confirmGoFavorites(false)}
+
+function searchProvince(){
+  const keyword=document.getElementById("searchInput").value.trim().toLowerCase(),list=document.getElementById("provinceList");
+  if(!list)return;
+  let matched=0;
+  document.querySelectorAll(".province").forEach(item=>{
+    const mainText=item.textContent.toLowerCase();
+    const aliases=(item.dataset.aliases||"").toLowerCase();
+    const isMatch=!keyword||mainText.includes(keyword)||aliases.includes(keyword);
+    item.style.display=isMatch?"inline-block":"none";
+    if(isMatch)matched++;
+  });
+  let emptyMsg=document.getElementById("searchEmptyMsg");
+  if(!matched){
+    if(!emptyMsg){emptyMsg=document.createElement("div");emptyMsg.id="searchEmptyMsg";emptyMsg.className="search-empty";list.appendChild(emptyMsg)}
+    emptyMsg.textContent="ไม่พบจังหวัดที่ค้นหา";
+  }else if(emptyMsg){emptyMsg.remove()}
+}
+
+(function initDraggableFloatingIcon(){
+  const wrap=document.getElementById("floatingFavWrap"),btn=document.getElementById("floatingFavBtn");
+  if(!wrap||!btn)return;
+  let down=false,moved=false,hasDragged=false,sx=0,sy=0,ox=0,oy=0;
+  function clampPosition(){
+    if(!hasDragged)return;
+    const maxX=Math.max(8,innerWidth-wrap.offsetWidth-8);
+    const maxY=Math.max(8,innerHeight-wrap.offsetHeight-8);
+    const curLeft=parseFloat(wrap.style.left);
+    const curTop=parseFloat(wrap.style.top);
+    if(!Number.isNaN(curLeft))wrap.style.left=Math.min(maxX,Math.max(8,curLeft))+"px";
+    if(!Number.isNaN(curTop))wrap.style.top=Math.min(maxY,Math.max(8,curTop))+"px";
+  }
+  btn.addEventListener("pointerdown",e=>{
+    if(e.button!==undefined&&e.button!==0)return;
+    down=true;moved=false;
+    const r=wrap.getBoundingClientRect();
+    sx=e.clientX;sy=e.clientY;ox=r.left;oy=r.top;
+    wrap.style.left=r.left+"px";wrap.style.top=r.top+"px";
+    wrap.style.right="auto";wrap.style.bottom="auto";
+    btn.setPointerCapture(e.pointerId);
+  });
+  btn.addEventListener("pointermove",e=>{
+    if(!down)return;
+    const dx=e.clientX-sx,dy=e.clientY-sy;
+    if(Math.hypot(dx,dy)>6)moved=true;
+    if(!moved)return;
+    hasDragged=true;
+    const maxX=Math.max(8,innerWidth-wrap.offsetWidth-8),maxY=Math.max(8,innerHeight-wrap.offsetHeight-8);
+    wrap.style.left=Math.min(maxX,Math.max(8,ox+dx))+"px";
+    wrap.style.top=Math.min(maxY,Math.max(8,oy+dy))+"px";
+  });
+  btn.addEventListener("pointerup",e=>{
+    if(!down)return;
+    down=false;
+    if(btn.hasPointerCapture(e.pointerId))btn.releasePointerCapture(e.pointerId);
+    if(!moved)openConfirmModal();
+  });
+  window.addEventListener("resize",clampPosition);
+})();
+
+window.addEventListener("storage",e=>{if(e.key===FAVORITES_KEY||e.key===FAVORITES_META_KEY){updateBadge(false);renderFavorites();if(activeDetailId)syncDetailStarButton(activeDetailId)}});
+updateBadge(false);renderFavorites();
+</script>
+</body>
+</html>-

@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>จังหวัดอำนาจเจริญ | TRAVEL GO</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+
+:root{
+  --bg:#f2f8f4;
+  --paper:#ffffff;
+  --ink:#143322;
+  --muted:#567364;
+  --forest-950:#092116;
+  --forest-800:#13472f;
+  --forest-600:#1f6845;
+  --mint-500:#3b9466;
+  --mint-200:#cde9d8;
+  --mint-100:#e7f4ec;
+  --line:rgba(19,71,47,.13);
+  --shadow:0 20px 50px rgba(9,33,22,.11);
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  margin:0;
+  font-family:'Prompt',sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(880px 420px at 12% -5%,rgba(59,148,102,.16),transparent 60%),
+    radial-gradient(760px 420px at 92% 8%,rgba(19,71,47,.1),transparent 58%),
+    var(--bg);
+  overflow-x:hidden;
+}
+
+/* TOP PROGRESS */
+.scroll-bar{
+  position:fixed;
+  top:0;
+  left:0;
+  height:3px;
+  width:0;
+  z-index:1200;
+  background:linear-gradient(90deg,var(--mint-500),#86d1a8,#dff5e8);
+}
+
+/* HEADER */
+header{
+  position:sticky;
+  top:0;
+  z-index:1000;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 5%;
+  color:#fff;
+  background:rgba(19,71,47,.92);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(255,255,255,.14);
+}
+
+.brand-group{display:flex;align-items:center;gap:12px}
+
+.back-link{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  color:#fff;
+  text-decoration:none;
+  font-size:13.5px;
+  font-weight:500;
+  padding:6px 14px 6px 8px;
+  border-radius:999px;
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.22);
+  transition:.2s ease;
+}
+.back-link:hover{background:rgba(255,255,255,.2);transform:translateX(-2px)}
+
+.header-tag{
+  display:none;
+  font-size:11.5px;
+  letter-spacing:1.8px;
+  color:#cbeed9;
+}
+@media(min-width:700px){.header-tag{display:inline-block}}
+
+.menu-toggle{
+  width:38px;height:36px;border-radius:10px;
+  border:1px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.08);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;
+  cursor:pointer;
+}
+.menu-toggle span{width:18px;height:2px;border-radius:999px;background:#fff}
+
+.menu{
+  display:none;position:absolute;top:62px;right:5%;width:210px;padding:8px;
+  border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);
+}
+.menu.show{display:block}
+.menu a{
+  display:block;padding:10px 14px;border-radius:11px;text-decoration:none;
+  color:var(--ink);font-size:13.5px;font-weight:500;
+}
+.menu a:hover{background:var(--mint-100)}
+
+/* EDITORIAL SPLIT HERO (LANDSCAPE STAGE) */
+.hero{
+  max-width:1180px;
+  margin:28px auto 0;
+  padding:0 18px;
+}
+
+.hero-frame{
+  position:relative;
+  display:grid;
+  grid-template-columns:1fr 1.25fr;
+  align-items:center;
+  border-radius:30px;
+  overflow:hidden;
+  background:linear-gradient(155deg,var(--forest-950),var(--forest-800) 62%,var(--forest-600));
+  color:#fff;
+  box-shadow:var(--shadow);
+  border:1px solid rgba(255,255,255,.16);
+}
+
+.hero-copy{
+  padding:36px 34px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:24px;
+}
+
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  align-self:flex-start;
+  padding:6px 14px;
+  border-radius:999px;
+  font-size:12px;
+  background:rgba(255,255,255,.13);
+  border:1px solid rgba(255,255,255,.24);
+  color:#dcf6e7;
+}
+
+.hero h1{
+  margin:14px 0 10px;
+  font-size:clamp(34px,4.2vw,52px);
+  line-height:1.06;
+  font-weight:700;
+  letter-spacing:-.02em;
+}
+
+.hero-copy p{
+  margin:0;
+  font-size:14px;
+  line-height:1.7;
+  color:rgba(255,255,255,.86);
+  max-width:44ch;
+}
+
+.hero-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:18px;
+}
+
+.meta-chip{
+  padding:7px 13px;
+  border-radius:12px;
+  font-size:12px;
+  background:rgba(9,33,22,.42);
+  border:1px solid rgba(255,255,255,.16);
+  color:#d9f4e4;
+}
+
+.hero-switcher{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.switch-btn{
+  text-align:left;
+  padding:12px 14px;
+  border-radius:16px;
+  border:1px solid rgba(255,255,255,.22);
+  background:rgba(9,33,22,.38);
+  color:#fff;
+  font-family:inherit;
+  cursor:pointer;
+  transition:.22s ease;
+}
+.switch-btn strong{display:block;font-size:13px;color:#e4faed}
+.switch-btn span{font-size:11.5px;color:rgba(255,255,255,.78)}
+.switch-btn.active,.switch-btn:hover{
+  background:rgba(255,255,255,.2);
+  border-color:#c9f0d9;
+  transform:translateY(-2px);
+}
+
+.hero-stage{
+  position:relative;
+  margin:18px;
+  aspect-ratio:16 / 10;
+  width:calc(100% - 36px);
+  border-radius:22px;
+  overflow:hidden;
+  background:#0d2a1c;
+  border:2px solid rgba(255,255,255,.2);
+}
+
+.hero-stage img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 38%;
+  display:block;
+  filter:saturate(.88) contrast(1.04) brightness(.95);
+  transition:transform .6s cubic-bezier(.22,1,.36,1);
+}
+.hero-stage:hover img{transform:scale(1.03)}
+
+.hero-stage::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,transparent 40%,rgba(9,33,22,.72) 100%);
+  pointer-events:none;
+}
+
+.stage-badge{
+  position:absolute;
+  left:16px;
+  right:16px;
+  bottom:16px;
+  z-index:2;
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:12px;
+  padding:12px 16px;
+  border-radius:16px;
+  background:rgba(9,33,22,.76);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.18);
+}
+.stage-badge small{display:block;font-size:10.5px;letter-spacing:1.4px;color:#b8e7cb}
+.stage-badge strong{font-size:14px;font-weight:600}
+
+/* MAIN CONTAINER */
+.container{
+  max-width:1180px;
+  margin:28px auto 68px;
+  padding:0 18px;
+}
+
+/* 2-CARD EDITORIAL DUO (STRICT LANDSCAPE) */
+.duo-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+  margin-bottom:40px;
+}
+
+.duo-card{
+  position:relative;
+  margin:0;
+  aspect-ratio:16 / 9;
+  border-radius:24px;
+  overflow:hidden;
+  background:#fff;
+  border:4px solid #fff;
+  box-shadow:var(--shadow);
+  cursor:pointer;
+}
+
+.duo-card img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 38%;
+  display:block;
+  filter:saturate(.85) contrast(1.03) brightness(.95);
+  transition:transform .65s cubic-bezier(.22,1,.36,1);
+}
+.duo-card:hover img{transform:scale(1.05)}
+
+.duo-card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,transparent 35%,rgba(9,33,22,.88) 100%);
+  pointer-events:none;
+}
+
+.duo-caption{
+  position:absolute;
+  left:20px;
+  right:20px;
+  bottom:18px;
+  z-index:2;
+  color:#fff;
+}
+.duo-caption small{display:block;font-size:10.5px;letter-spacing:1.5px;color:#bce8ce}
+.duo-caption strong{font-size:16px;font-weight:600}
+
+/* SECTION HEADER */
+.section-top{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:14px;
+  margin-bottom:16px;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--line);
+}
+.section-top h2{margin:0;font-size:clamp(22px,3vw,28px);color:var(--forest-800)}
+.section-top p{margin:4px 0 0;font-size:13.5px;color:var(--muted)}
+
+.count-pill{
+  padding:7px 16px;
+  border-radius:999px;
+  background:var(--mint-100);
+  border:1px solid var(--mint-200);
+  color:var(--forest-800);
+  font-size:13px;
+  font-weight:600;
+}
+
+/* CONTROLS */
+.controls-row{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:12px;
+  margin-bottom:22px;
+  align-items:center;
+}
+
+.search-wrap{position:relative}
+.search{
+  width:100%;
+  padding:14px 48px 14px 18px;
+  border:1.5px solid #cfe3d6;
+  border-radius:18px;
+  font-family:inherit;
+  font-size:14px;
+  outline:none;
+  background:#fff;
+  color:var(--ink);
+  box-shadow:0 6px 18px rgba(19,71,47,.06);
+}
+.search:focus{border-color:var(--mint-500);box-shadow:0 0 0 4px rgba(59,148,102,.15)}
+
+.clear-search{
+  position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  width:30px;height:30px;border:none;border-radius:50%;
+  background:var(--mint-100);color:var(--forest-800);font-size:18px;
+  cursor:pointer;display:none;
+}
+
+.filter-group{
+  display:flex;gap:5px;background:#fff;padding:5px;
+  border-radius:15px;border:1px solid #d6e7dc;
+}
+.filter-btn{
+  border:none;background:transparent;color:var(--muted);
+  font-family:inherit;font-size:12.5px;font-weight:500;
+  padding:8px 13px;border-radius:11px;cursor:pointer;
+}
+.filter-btn.active{
+  background:linear-gradient(135deg,var(--mint-500),var(--forest-800));
+  color:#fff;
+}
+
+/* DISTRICTS */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  gap:13px;
+}
+
+.district{
+  display:flex;align-items:center;
+  background:linear-gradient(145deg,#ffffff,#f2f9f4);
+  padding:15px 16px;border-radius:16px;
+  text-decoration:none;color:var(--ink);font-size:14px;font-weight:500;
+  border:1px solid #d7e8dd;box-shadow:0 5px 14px rgba(19,71,47,.06);
+  transition:.22s ease;
+}
+.district:hover{
+  transform:translateY(-3px);
+  border-color:#96c9ab;
+  box-shadow:0 12px 24px rgba(19,71,47,.12);
+}
+.district::after{content:"›";margin-left:auto;font-size:22px;color:#6ca282}
+
+.number{
+  color:#fff;background:linear-gradient(135deg,var(--mint-500),var(--forest-800));
+  font-weight:600;margin-right:12px;min-width:32px;height:32px;
+  border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;
+}
+
+.not-found{
+  grid-column:1/-1;text-align:center;padding:30px;background:#fff;
+  border-radius:16px;color:var(--muted);border:1px solid #dcebe2;
+}
+
+/* NEARBY */
+.nearby{
+  margin-top:40px;padding:22px;border-radius:22px;
+  background:#fff;border:1px solid #d7e8dd;box-shadow:var(--shadow);
+}
+.nearby-title{margin:0 0 12px;font-size:15px;font-weight:600;color:var(--forest-800)}
+.nearby-links{display:flex;flex-wrap:wrap;gap:8px}
+.nearby-links a{
+  padding:8px 15px;border-radius:999px;text-decoration:none;font-size:13px;font-weight:500;
+  color:var(--forest-800);background:var(--mint-100);border:1px solid var(--mint-200);
+  transition:.2s ease;
+}
+.nearby-links a:hover{background:var(--forest-800);color:#fff}
+
+/* FOOTER */
+footer{
+  background:linear-gradient(125deg,var(--forest-950),var(--forest-800),var(--forest-600));
+  color:#fff;padding:30px 5%;font-size:13px;
+}
+.footer-inner{
+  max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;
+  justify-content:space-between;align-items:center;gap:14px;
+}
+.to-top{
+  color:#fff;text-decoration:none;padding:7px 14px;border-radius:999px;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+}
+
+@media(max-width:940px){
+  .hero-frame{grid-template-columns:1fr}
+  .hero-stage{margin:0 18px 18px;width:calc(100% - 36px)}
+  .duo-grid{grid-template-columns:1fr}
+  .controls-row{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .hero-copy{padding:26px 20px 16px}
+  .hero-switcher{grid-template-columns:1fr}
+  .stage-badge{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+
+<body id="top">
+
+<div class="scroll-bar" id="scrollBar"></div>
+<script src="floating-fav.js"></script>
+
+<header>
+  <div class="brand-group">
+    <a href="index.html" class="back-link">‹ ย้อนกลับ</a>
+    <span class="header-tag">TRAVEL GO · AMNAT CHAROEN EDITION</span>
+  </div>
+  <button class="menu-toggle" id="menuToggle" aria-label="เปิดเมนู" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="menu" id="menu">
+    <a href="index.html">⌂ หน้าแรก</a>
+    <a href="#districtList">▦ อำเภอในจังหวัด</a>
+    <a href="#nearby">🗺 จังหวัดใกล้เคียง</a>
+    <a href="weather.html">☀ สภาพอากาศ</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-frame">
+    <div class="hero-copy">
+      <div>
+        <div class="kicker">🌿 EDITORIAL DUO · LANDSCAPE ONLY</div>
+        <h1>จังหวัดอำนาจเจริญ</h1>
+        <p>เมืองแห่งพระมงคลมิ่งเมือง ผ้าไหมมัดหมี่ และธรรมชาติริมฝั่งโขงตอนล่าง เชื่อมครบทั้ง 7 อำเภอในหน้าเดียว</p>
+        <div class="hero-meta">
+          <span class="meta-chip">7 อำเภอ</span>
+          <span class="meta-chip">ไฟล์ amnatcharoen.html</span>
+          <span class="meta-chip">อีสานตอนล่าง</span>
+        </div>
+      </div>
+
+      <div class="hero-switcher" role="group" aria-label="สลับภาพปก">
+        <button type="button" class="switch-btn active" data-img="amnatcharoen-1.jpeg" data-tag="SACRED LANDMARK" data-title="พระมงคลมิ่งเมือง · แลนด์มาร์กคู่เมือง">
+          <strong>01 พระมงคลมิ่งเมือง</strong>
+          <span>ภาพหลักคู่เมือง</span>
+        </button>
+        <button type="button" class="switch-btn" data-img="amnatcharoen-2.jpeg" data-tag="NATIONAL PARK" data-title="ภูสระดอกบัว · ผืนป่าและแหล่งน้ำ">
+          <strong>02 ภูสระดอกบัว</strong>
+          <span>ภาพรองโทนธรรมชาติ</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-stage">
+      <img id="heroImg" src="amnatcharoen-1.jpeg" alt="พระมงคลมิ่งเมือง จังหวัดอำนาจเจริญ" onerror="this.style.opacity='.2'">
+      <div class="stage-badge">
+        <div>
+          <small id="stageTag">SACRED LANDMARK</small>
+          <strong id="stageTitle">พระมงคลมิ่งเมือง · แลนด์มาร์กคู่เมือง</strong>
+        </div>
+        <span class="meta-chip">amnatcharoen-1.jpeg</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+
+  <section class="duo-grid" aria-label="แกลเลอรี 2 ภาพหลักแนวนอน">
+    <figure class="duo-card" data-img="amnatcharoen-1.jpeg" onclick="activateSlide('amnatcharoen-1.jpeg')">
+      <img id="duo1" src="amnatcharoen-1.jpeg" alt="พระมงคลมิ่งเมือง จังหวัดอำนาจเจริญ" onerror="this.style.opacity='.2'">
+      <figcaption class="duo-caption">
+        <small>PRIMARY FRAME · AMNATCHAROEN-1.JPEG</small>
+        <strong>พระมงคลมิ่งเมือง · ศูนย์รวมศรัทธา</strong>
+      </figcaption>
+    </figure>
+
+    <figure class="duo-card" data-img="amnatcharoen-2.jpeg" onclick="activateSlide('amnatcharoen-2.jpeg')">
+      <img id="duo2" src="amnatcharoen-2.jpeg" alt="อุทยานแห่งชาติภูสระดอกบัว จังหวัดอำนาจเจริญ" onerror="this.style.opacity='.2'">
+      <figcaption class="duo-caption">
+        <small>COMPANION FRAME · AMNATCHAROEN-2.JPEG</small>
+        <strong>ภูสระดอกบัว · ธรรมชาติสีเขียว</strong>
+      </figcaption>
+    </figure>
+  </section>
+
+  <div class="section-top">
+    <div>
+      <h2>อำเภอในจังหวัดอำนาจเจริญ</h2>
+      <p>เลือกอำเภอเพื่อเปิดหน้ารายละเอียดสถานที่ท่องเที่ยว</p>
+    </div>
+    <div class="count-pill" id="districtCount">ทั้งหมด 7 อำเภอ</div>
+  </div>
+
+  <div class="controls-row">
+    <div class="search-wrap">
+      <input class="search" id="search" type="text" placeholder="🔍 ค้นหาอำเภอ เช่น เมืองอำนาจเจริญ, ชานุมาน, เสนางคนิคม, ปทุมราชวงศา..." oninput="applyFilters()">
+      <button class="clear-search" id="clearSearch" type="button" aria-label="ล้างคำค้นหา" onclick="clearDistrictSearch()">×</button>
+    </div>
+    <div class="filter-group" role="tablist" aria-label="กรองโซนอำเภอ">
+      <button type="button" class="filter-btn active" data-zone="all">ทั้งหมด (7)</button>
+      <button type="button" class="filter-btn" data-zone="mekong">ริมโขง·ตะวันออก</button>
+      <button type="button" class="filter-btn" data-zone="inland">ใจกลาง·ตะวันตก</button>
+    </div>
+  </div>
+
+  <div class="grid" id="districtList"></div>
+
+  <section class="nearby" id="nearby" aria-label="จังหวัดใกล้เคียง">
+    <h3 class="nearby-title">เที่ยวต่อจังหวัดใกล้เคียง</h3>
+    <div class="nearby-links">
+      <a href="ubonratchathani.html">อุบลราชธานี</a>
+      <a href="yasothon.html">ยโสธร</a>
+      <a href="mukdahan.html">มุกดาหาร</a>
+      <a href="sisaket.html">ศรีสะเกษ</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>🌿 <strong>TRAVEL GO</strong> | ท่องเที่ยวภาคตะวันออกเฉียงเหนือ</div>
+    <a href="#top" class="to-top">↑ กลับขึ้นด้านบน</a>
+  </div>
+</footer>
+
+<script>
+const IMAGE_FOLDER = "";
+const PAGE_IMAGES = {
+  primary: "amnatcharoen-1.jpeg",
+  secondary: "amnatcharoen-2.jpeg"
+};
+
+function getImageUrl(fileName){
+  if(!fileName) return "";
+  const cleanFolder = IMAGE_FOLDER.replace(/^\/+|\/+$/g, "");
+  return cleanFolder ? `${cleanFolder}/${fileName}` : fileName;
+}
+
+const SLIDE_META = {
+  "amnatcharoen-1.jpeg": { tag: "SACRED LANDMARK", title: "พระมงคลมิ่งเมือง · แลนด์มาร์กคู่เมือง" },
+  "amnatcharoen-2.jpeg": { tag: "NATIONAL PARK", title: "ภูสระดอกบัว · ผืนป่าและแหล่งน้ำ" }
+};
+
+function activateSlide(fileName){
+  const heroImg = document.getElementById("heroImg");
+  const tagEl = document.getElementById("stageTag");
+  const titleEl = document.getElementById("stageTitle");
+  const badgeFile = document.querySelector(".stage-badge .meta-chip");
+
+  if(heroImg){
+    heroImg.src = getImageUrl(fileName);
+    heroImg.alt = SLIDE_META[fileName]?.title || "จังหวัดอำนาจเจริญ";
+  }
+  if(tagEl) tagEl.textContent = SLIDE_META[fileName]?.tag || "AMNAT CHAROEN";
+  if(titleEl) titleEl.textContent = SLIDE_META[fileName]?.title || fileName;
+  if(badgeFile) badgeFile.textContent = fileName;
+
+  document.querySelectorAll(".switch-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.img === fileName);
+  });
+}
+
+document.getElementById("duo1").src = getImageUrl(PAGE_IMAGES.primary);
+document.getElementById("duo2").src = getImageUrl(PAGE_IMAGES.secondary);
+activateSlide(PAGE_IMAGES.primary);
+
+document.querySelectorAll(".switch-btn").forEach(btn => {
+  btn.addEventListener("click", () => activateSlide(btn.dataset.img));
+});
+
+const mekongZone = new Set([
+  "อำเภอชานุมาน"
+]);
+
+const districts = [
+  { name: "อำเภอเมืองอำนาจเจริญ", href: "amnatcharoen-mueang.html" },
+  { name: "อำเภอชานุมาน", href: "amnatcharoen-chanuman.html" },
+  { name: "อำเภอปทุมราชวงศา", href: "amnatcharoen-pathumratchawongsa.html" },
+  { name: "อำเภอพนา", href: "amnatcharoen-phana.html" },
+  { name: "อำเภอเสนางคนิคม", href: "amnatcharoen-senangkanikhom.html" },
+  { name: "อำเภอหัวตะพาน", href: "amnatcharoen-huataphan.html" },
+  { name: "อำเภอลืออำนาจ", href: "amnatcharoen-lueamnat.html" }
+];
+
+let activeZone = "all";
+
+function showDistricts(data){
+  const listEl = document.getElementById("districtList");
+  const countEl = document.getElementById("districtCount");
+  countEl.textContent = data.length === districts.length
+    ? `ทั้งหมด ${districts.length} อำเภอ`
+    : `พบ ${data.length} จาก ${districts.length} อำเภอ`;
+
+  listEl.innerHTML = data.length
+    ? data.map(item => `
+      <a class="district" href="${item.href}">
+        <span class="number">${String(districts.findIndex(d => d.name === item.name) + 1).padStart(2, "0")}</span>
+        ${item.name}
+      </a>
+    `).join("")
+    : `<p class="not-found">ไม่พบอำเภอที่ค้นหา</p>`;
+}
+
+function applyFilters(){
+  const keyword = document.getElementById("search").value.trim();
+  document.getElementById("clearSearch").style.display = keyword ? "block" : "none";
+  const filtered = districts.filter(item => {
+    const matchKeyword = !keyword || item.name.includes(keyword);
+    const isMekong = mekongZone.has(item.name);
+    const matchZone = activeZone === "all"
+      || (activeZone === "mekong" && isMekong)
+      || (activeZone === "inland" && !isMekong);
+    return matchKeyword && matchZone;
+  });
+  showDistricts(filtered);
+}
+
+function clearDistrictSearch(){
+  document.getElementById("search").value = "";
+  applyFilters();
+}
+
+document.querySelectorAll(".filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeZone = btn.dataset.zone;
+    applyFilters();
+  });
+});
+
+const menuToggle = document.getElementById("menuToggle");
+const menu = document.getElementById("menu");
+menuToggle.addEventListener("click", () => {
+  const isOpen = menu.classList.toggle("show");
+  menuToggle.setAttribute("aria-expanded", isOpen);
+});
+document.addEventListener("click", (e) => {
+  if(!menu.contains(e.target) && !menuToggle.contains(e.target)){
+    menu.classList.remove("show");
+    menuToggle.setAttribute("aria-expanded", "false");
+  }
+});
+
+window.addEventListener("scroll", () => {
+  const doc = document.documentElement;
+  const max = doc.scrollHeight - doc.clientHeight;
+  document.getElementById("scrollBar").style.width = `${max > 0 ? (doc.scrollTop / max) * 100 : 0}%`;
+}, { passive: true });
+
+showDistricts(districts);
+</script>
+
+</body>
+</html>

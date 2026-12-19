@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>อำเภอกระสัง | TRAVEL GO</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#2f7d54;--dark:#163b29;--light:#eef7f1;--cream:#f8fbf8;--gold:#f5ae1c;--mint:#4ea676}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Prompt',sans-serif;scroll-behavior:smooth}
+body{background:var(--cream);color:#24352a;overflow-x:hidden}
+
+/* TOP HEADER */
+header.top-bar{
+  background:linear-gradient(110deg,#174d34,#246b45);
+  color:white;
+  padding:11px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:1000;
+  box-shadow:0 3px 12px #153d2b25;
+}
+.back-link{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  color:white;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:500;
+}
+.back-icon{
+  width:34px;
+  height:34px;
+  border:1px solid #ffffff90;
+  border-radius:50%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:23px;
+  transition:.25s;
+}
+.back-link:hover .back-icon{
+  background:#ffffff20;
+  transform:translateX(-3px);
+}
+.menu-toggle{
+  width:38px;
+  height:36px;
+  border:1px solid #ffffff90;
+  border-radius:9px;
+  background:transparent;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:4px;
+  cursor:pointer;
+}
+.menu-toggle span{
+  width:19px;
+  height:2px;
+  background:white;
+  border-radius:5px;
+  transition:.25s;
+}
+.menu-toggle.active span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menu-toggle.active span:nth-child(2){opacity:0}
+.menu-toggle.active span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.menu{
+  position:absolute;
+  top:58px;
+  right:5%;
+  width:195px;
+  background:white;
+  border-radius:13px;
+  padding:8px;
+  box-shadow:0 7px 25px #00000020;
+  display:none;
+  flex-direction:column;
+  gap:2px;
+}
+.menu.show{display:flex}
+.menu a{
+  display:block;
+  color:#244331;
+  text-decoration:none;
+  padding:11px 12px;
+  font-size:13px;
+  border-radius:8px;
+  transition:.2s;
+}
+.menu a:hover{
+  background:#e6f3e9;
+  padding-left:17px;
+}
+
+/* HERO SECTION */
+.page-hero{
+  display:block;
+  width:100%;
+  background:
+    linear-gradient(135deg,rgba(18,52,35,0.82),rgba(47,125,84,0.72),rgba(245,174,28,0.25)),
+    url('buriram-krasang-1.png'),
+    url('buriram-bg.png'),
+    url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80');
+  background-position:center;
+  background-size:cover;
+  background-repeat:no-repeat;
+  color:white;
+  padding:48px 6% 42px;
+  text-align:center;
+  position:relative;
+}
+.breadcrumb{font-size:13px;opacity:.96;margin-bottom:10px;text-shadow:0 1px 4px rgba(0,0,0,0.45)}
+.breadcrumb a{color:#ffe29a;text-decoration:none;font-weight:500}
+.breadcrumb a:hover{text-decoration:underline}
+.hero-tag{display:inline-block;background:rgba(255,226,154,0.22);border:1px solid rgba(255,226,154,0.6);color:#ffe7a8;font-size:12.5px;font-weight:500;padding:4px 15px;border-radius:99px;margin-bottom:10px}
+.page-hero h1{font-size:clamp(26px,5vw,42px);font-weight:700;color:#ffe29a;margin-bottom:8px;text-shadow:0 2px 12px rgba(0,0,0,0.5)}
+.page-hero p{font-size:14.5px;max-width:660px;margin:0 auto 20px;opacity:.97;line-height:1.65;text-shadow:0 1px 6px rgba(0,0,0,0.35)}
+
+.filter-box{display:flex;width:min(490px,100%);background:white;border-radius:40px;padding:5px;margin:0 auto 18px;box-shadow:0 10px 26px rgba(0,0,0,0.22)}
+.filter-box input{flex:1;min-width:0;border:0;outline:0;padding:10px 16px;font-size:14px;color:#24352a;background:transparent}
+.filter-box button{border:0;background:linear-gradient(135deg,var(--dark),var(--green));color:white;padding:9px 20px;border-radius:30px;cursor:pointer;font-size:14px;font-weight:600;transition:.2s;white-space:nowrap}
+.filter-box button:hover{filter:brightness(1.08)}
+
+.filter-group-label{font-size:12px;color:#ffe7a8;margin-bottom:8px;font-weight:500;letter-spacing:.2px}
+.pill-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:880px;margin:0 auto 14px}
+.pill-btn{border:1px solid rgba(255,255,255,0.38);background:rgba(255,255,255,0.14);color:white;padding:6px 14px;border-radius:99px;font-size:12.8px;cursor:pointer;transition:.2s;backdrop-filter:blur(4px);font-family:inherit}
+.pill-btn:hover{background:rgba(255,255,255,0.28);transform:translateY(-1px)}
+.pill-btn.active{background:#ffe29a;color:var(--dark);border-color:#ffe29a;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,0.2)}
+
+.cat-pill{border:1px solid rgba(255,231,168,0.45);background:rgba(22,59,41,0.45);color:#fff6db;padding:6px 15px;border-radius:99px;font-size:12.8px;cursor:pointer;transition:.2s;backdrop-filter:blur(4px);font-family:inherit}
+.cat-pill:hover{background:rgba(255,226,154,0.22);transform:translateY(-1px)}
+.cat-pill.active{background:linear-gradient(135deg,#ffd966,#f5ae1c);color:var(--dark);border-color:#ffe29a;font-weight:700;box-shadow:0 4px 12px rgba(245,174,28,0.35)}
+
+main{max-width:1080px;margin:0 auto;padding:32px 6% 76px}
+.top-actions{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.back-province{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--dark);background:white;border:1.5px solid #d7e7dc;padding:8px 16px;border-radius:12px;font-size:13.5px;font-weight:600;transition:.2s;box-shadow:0 2px 8px #163b2908}
+.back-province:hover{border-color:var(--green);color:var(--green);background:var(--light)}
+.count-note{font-size:13.5px;color:var(--dark);background:linear-gradient(135deg,#e7f5ec,#fff6db);border:1px solid #d4e8da;padding:6px 15px;border-radius:20px;font-weight:600}
+
+.place-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(295px,1fr));gap:18px}
+.place-card{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(180deg,#ffffff 0%,#f7fbf8 100%);
+  border:1.5px solid #d3e5d8;
+  border-radius:20px;
+  box-shadow:0 7px 20px #163b290d;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  transition:.24s ease;
+}
+.place-card::before{
+  content:"";
+  position:absolute;
+  top:0;left:0;right:0;
+  height:5px;
+  background:linear-gradient(90deg,var(--dark),var(--green),var(--mint),var(--gold));
+  z-index:2;
+}
+.place-card:hover{
+  transform:translateY(-4px);
+  border-color:var(--green);
+  box-shadow:0 15px 30px #163b291d;
+}
+.place-card.is-fav{
+  border-color:#f0b92d;
+  background:linear-gradient(180deg,#fffdf5 0%,#ffffff 100%);
+  box-shadow:0 10px 24px rgba(245,174,28,0.18);
+}
+
+.card-img-wrap{
+  position:relative;
+  width:100%;
+  height:185px;
+  overflow:hidden;
+  background:linear-gradient(135deg,#dfeee4,#eef7f1);
+}
+.card-img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .35s ease;
+}
+.place-card:hover .card-img{transform:scale(1.05)}
+.card-num{
+  position:absolute;
+  top:12px;
+  left:12px;
+  font-size:12px;
+  font-weight:700;
+  color:white;
+  background:linear-gradient(135deg,var(--dark),var(--green));
+  padding:4px 10px;
+  border-radius:9px;
+  box-shadow:0 3px 10px rgba(0,0,0,0.28);
+  z-index:2;
+}
+.fav-toggle{
+  position:absolute;
+  top:10px;
+  right:10px;
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  border:1.5px solid rgba(255,255,255,0.9);
+  background:rgba(255,255,255,0.94);
+  color:#98aba0;
+  font-size:19px;
+  line-height:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  transition:.2s;
+  box-shadow:0 3px 10px rgba(0,0,0,0.18);
+  z-index:3;
+}
+.fav-toggle:hover{
+  border-color:var(--gold);
+  color:#e09b00;
+  transform:scale(1.08);
+}
+.fav-toggle.saved{
+  background:linear-gradient(135deg,#ffd859,#f5ae1c);
+  border-color:#ffffff;
+  color:#ffffff;
+  text-shadow:0 1px 3px rgba(122,81,0,0.45);
+  box-shadow:0 4px 14px rgba(245,174,28,0.5);
+}
+
+.card-body{padding:15px 18px 16px;display:flex;flex-direction:column;flex:1;justify-content:space-between}
+.badges{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px}
+.tambon-tag{font-size:11.5px;font-weight:600;color:var(--green);background:var(--light);border:1px solid #d5e8db;padding:3px 10px;border-radius:8px}
+.cat-tag{font-size:11.5px;font-weight:600;color:#7a5100;background:#fff4d2;border:1px solid #f7df99;padding:3px 10px;border-radius:8px}
+
+.place-title-link{text-decoration:none;color:inherit;display:block;margin-bottom:6px}
+.place-name{font-size:17px;font-weight:700;color:var(--dark);line-height:1.4;transition:.2s}
+.place-title-link:hover .place-name{color:var(--green)}
+.place-desc{
+  font-size:13.5px;
+  color:#526759;
+  line-height:1.6;
+  margin-bottom:12px;
+  flex:1;
+  display:-webkit-box;
+  -webkit-line-clamp:3;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+
+.card-meta{font-size:12.5px;color:#5e7365;background:#f2f8f4;padding:6px 10px;border-radius:10px;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+
+.card-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:12px;border-top:1px dashed #dce9e0}
+.detail-btn{
+  flex:1;
+  text-align:center;
+  text-decoration:none;
+  background:linear-gradient(135deg,var(--dark),var(--green));
+  color:white;
+  font-size:13px;
+  font-weight:600;
+  padding:8px 14px;
+  border-radius:11px;
+  transition:.2s;
+  box-shadow:0 4px 12px rgba(22,59,41,0.18);
+}
+.detail-btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.map-link{
+  text-decoration:none;
+  color:#6c4700;
+  font-size:12.5px;
+  font-weight:600;
+  padding:8px 12px;
+  border-radius:11px;
+  background:linear-gradient(135deg,#fff6d6,#ffe89e);
+  border:1px solid #f2cf6b;
+  transition:.2s;
+  white-space:nowrap;
+}
+.map-link:hover{filter:brightness(0.97);transform:translateY(-1px)}
+
+.empty-search{
+  grid-column:1/-1;
+  text-align:center;
+  padding:34px 20px;
+  border-radius:18px;
+  background:var(--light);
+  border:1px dashed #c6decb;
+  color:#4a6152;
+  font-size:14.5px;
+}
+.reset-btn{
+  margin-top:14px;
+  border:0;
+  background:linear-gradient(135deg,var(--dark),var(--green));
+  color:#fff;
+  font-size:13px;
+  font-weight:600;
+  padding:9px 18px;
+  border-radius:99px;
+  cursor:pointer;
+  transition:.2s;
+}
+.reset-btn:hover{filter:brightness(1.08)}
+
+footer{
+  background:
+    radial-gradient(circle at 15% 20%,#ffffff12,transparent 30%),
+    linear-gradient(120deg,#123e2b,#246b45,#174d34);
+  color:white;
+  text-align:center;
+  padding:28px 15px;
+  font-size:13px;
+  position:relative;
+  overflow:hidden;
+}
+
+@media(max-width:650px){
+  header.top-bar{padding:10px 4%}
+  .back-link{font-size:13px}
+  .back-icon{width:31px;height:31px}
+  .menu-toggle{width:35px;height:34px}
+  .menu{right:4%;top:54px}
+  .page-hero{padding:36px 5% 32px}
+  .place-grid{grid-template-columns:1fr;gap:14px}
+}
+</style>
+</head>
+<body>
+
+<script src="floating-fav.js"></script>
+
+<header class="top-bar">
+  <a href="buriram.html" class="back-link">
+    <span class="back-icon">‹</span>
+    ย้อนกลับ
+  </a>
+
+  <button type="button" class="menu-toggle" id="menuToggle" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mainMenu" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <nav class="menu" id="mainMenu">
+    <a href="index.html" onclick="closeMenu()">⌂ หน้าแรก</a>
+    <a href="buriram.html" onclick="closeMenu()">▦ บุรีรัมย์</a>
+    <a href="index.html#categories" onclick="closeMenu()">◈ หมวดหมู่</a>
+    <a href="index.html#favorites" onclick="closeMenu()">★ รายการโปรด</a>
+    <a href="weather.html" onclick="closeMenu()">☀ สภาพอากาศ</a>
+  </nav>
+</header>
+
+<section class="page-hero">
+  <div class="breadcrumb"><a href="index.html">หน้าแรก</a> / <a href="buriram.html">บุรีรัมย์</a> / อำเภอกระสัง</div>
+  <span class="hero-tag">คัดสรร 5 จุดเด่น • อำเภอกระสัง</span>
+  <h1>อำเภอกระสัง</h1>
+  <p>คัดเน้นๆ เฉพาะ 5 สถานที่ท่องเที่ยวที่ได้รับความนิยมและมีทัศนียภาพสวยงามที่สุดในเขตอำเภอกระสัง จังหวัดบุรีรัมย์</p>
+  <form class="filter-box" onsubmit="event.preventDefault(); applyFilters();">
+    <input id="placeFilter" type="text" placeholder="ค้นหาชื่อสถานที่ เลขที่ ตำบล หรือหมวดหมู่..." oninput="applyFilters()">
+    <button type="submit">ค้นหา</button>
+  </form>
+
+  <div class="filter-group-label">เลือกหมวดหมู่การท่องเที่ยวที่สนใจ</div>
+  <div class="pill-row" id="categoryPills">
+    <button type="button" class="cat-pill active" data-category="all" onclick="selectCategory('all', this)">ทุกหมวดหมู่</button>
+    <button type="button" class="cat-pill" data-category="ท่องเที่ยวแบบครอบครัว" onclick="selectCategory('ท่องเที่ยวแบบครอบครัว', this)">ท่องเที่ยวแบบครอบครัว</button>
+    <button type="button" class="cat-pill" data-category="โบราณสถาน" onclick="selectCategory('โบราณสถาน', this)">โบราณสถาน</button>
+    <button type="button" class="cat-pill" data-category="แหล่งท่องเที่ยวธรรมชาติ" onclick="selectCategory('แหล่งท่องเที่ยวธรรมชาติ', this)">แหล่งท่องเที่ยวธรรมชาติ</button>
+    <button type="button" class="cat-pill" data-category="น้ำตก" onclick="selectCategory('น้ำตก', this)">น้ำตก</button>
+    <button type="button" class="cat-pill" data-category="ภูเขาและอุทยาน" onclick="selectCategory('ภูเขาและอุทยาน', this)">ภูเขาและอุทยาน</button>
+  </div>
+
+  <div class="filter-group-label">เลือกตำบล</div>
+  <div class="pill-row" id="tambonPills">
+    <button type="button" class="pill-btn active" data-tambon="all" onclick="selectTambon('all', this)">ทั้งหมด</button>
+    <button type="button" class="pill-btn" data-tambon="ตำบลกระสัง" onclick="selectTambon('ตำบลกระสัง', this)">ต.กระสัง</button>
+    <button type="button" class="pill-btn" data-tambon="ตำบลสองชั้น" onclick="selectTambon('ตำบลสองชั้น', this)">ต.สองชั้น</button>
+    <button type="button" class="pill-btn" data-tambon="ตำบลหนองเต็ง" onclick="selectTambon('ตำบลหนองเต็ง', this)">ต.หนองเต็ง</button>
+    <button type="button" class="pill-btn" data-tambon="ตำบลห้วยสำราญ" onclick="selectTambon('ตำบลห้วยสำราญ', this)">ต.ห้วยสำราญ</button>
+  </div>
+</section>
+
+<main>
+  <div class="top-actions">
+    <a href="buriram.html" class="back-province">← กลับหน้ารวมอำเภอ</a>
+    <div class="count-note" id="placeCount">แสดง 5 จาก 5 สถานที่</div>
+  </div>
+  <div class="place-grid" id="placeGrid"></div>
+</main>
+
+<footer><p>TRAVEL GO | ท่องเที่ยวภาคตะวันออกเฉียงเหนือ</p></footer>
+
+<script>
+const FAVORITES_KEY="travelgo_favorites_v1";
+const FAVORITES_META_KEY="travelgo_favorites_meta_v1";
+const FALLBACK_IMG="data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1d573b"/>
+      <stop offset="100%" stop-color="#3b8d61"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#bg)"/>
+  <circle cx="300" cy="145" r="42" fill="#ffe29a" fill-opacity="0.22"/>
+  <path d="M300 112c-16 0-29 13-29 29 0 22 29 49 29 49s29-27 29-49c0-16-13-29-29-29zm0 39a10 10 0 1 1 0-20 10 10 0 0 1 0 20z" fill="#ffe29a"/>
+  <text x="300" y="232" text-anchor="middle" fill="#ffffff" font-family="Prompt, sans-serif" font-size="20" font-weight="600">TRAVEL GO • KRASANG</text>
+  <text x="300" y="262" text-anchor="middle" fill="#d9efe1" font-family="Prompt, sans-serif" font-size="14">รออัปเดตรูปภาพสถานที่</text>
+</svg>
+`);
+
+const placesKrasang=[
+  {
+    no:1,
+    id:"buriram-krasang-1",
+    page:"buriram-krasang-1.html",
+    imgBase:"buriram-krasang-1",
+    name:"ปราสาทบ้านปราสาทและโบราณสถานกระสัง",
+    tambon:"ตำบลกระสัง",
+    mainCategory:"โบราณสถาน",
+    category:"โบราณสถาน • ศาสนสถานขอมโบราณ",
+    desc:"โบราณสถานเก่าแก่ที่สะท้อนประวัติศาสตร์และวัฒนธรรมท้องถิ่น บรรยากาศสงบขรึมและเหมาะสำหรับผู้สนใจศิลปะโบราณ",
+    time:"06:00 – 18:00 น.",
+    map:"https://www.google.com/maps/search/?api=1&query=อำเภอกระสัง+บุรีรัมย์"
+  },
+  {
+    no:2,
+    id:"buriram-krasang-2",
+    page:"buriram-krasang-2.html",
+    imgBase:"buriram-krasang-2",
+    name:"วัดกระสังและจุดสักการะประจำอำเภอ",
+    tambon:"ตำบลกระสัง",
+    mainCategory:"โบราณสถาน",
+    category:"โบราณสถาน • วัดและจุดสักการะ",
+    desc:"ศาสนสถานร่มรื่นที่ชาวบ้านและผู้มาเยือนแวะมากราบไหว้ขอพร มีพื้นที่กว้างขวางและบรรยากาศเงียบสงบเหมาะแก่การทำบุญ",
+    time:"06:00 – 18:00 น.",
+    map:"https://www.google.com/maps/search/?api=1&query=วัดกระสัง+บุรีรัมย์"
+  },
+  {
+    no:3,
+    id:"buriram-krasang-3",
+    page:"buriram-krasang-3.html",
+    imgBase:"buriram-krasang-3",
+    name:"อ่างเก็บน้ำและจุดชมวิวธรรมชาติตำบลสองชั้น",
+    tambon:"ตำบลสองชั้น",
+    mainCategory:"แหล่งท่องเที่ยวธรรมชาติ",
+    category:"แหล่งท่องเที่ยวธรรมชาติ • อ่างเก็บน้ำและวิวชนบท",
+    desc:"แหล่งน้ำบรรยากาศโปร่งโล่งในตำบลสองชั้น ให้ทิวทัศน์ผืนน้ำและแนวต้นไม้ที่สบายตา เหมาะแก่การแวะพักผ่อนและถ่ายภาพ",
+    time:"06:00 – 18:30 น.",
+    map:"https://www.google.com/maps/search/?api=1&query=ตำบลสองชั้น+กระสัง+บุรีรัมย์"
+  },
+  {
+    no:4,
+    id:"buriram-krasang-4",
+    page:"buriram-krasang-4.html",
+    imgBase:"buriram-krasang-4",
+    name:"สวนสาธารณะและลานพักผ่อนอำเภอกระสัง",
+    tambon:"ตำบลกระสัง",
+    mainCategory:"ท่องเที่ยวแบบครอบครัว",
+    category:"ท่องเที่ยวแบบครอบครัว • สวนพักผ่อน",
+    desc:"จุดพักผ่อนหย่อนใจบรรยากาศเป็นกันเองเหมาะสำหรับครอบครัว มาเดินเล่น ออกกำลังกาย หรือนั่งรับลมชมบรรยากาศสบายๆ",
+    time:"05:30 – 20:00 น.",
+    map:"https://www.google.com/maps/search/?api=1&query=สวนสาธารณะ+กระสัง+บุรีรัมย์"
+  },
+  {
+    no:5,
+    id:"buriram-krasang-5",
+    page:"buriram-krasang-5.html",
+    imgBase:"buriram-krasang-5",
+    name:"พื้นที่ธรรมชาติและทุ่งเกษตรตำบลห้วยสำราญ",
+    tambon:"ตำบลห้วยสำราญ",
+    mainCategory:"แหล่งท่องเที่ยวธรรมชาติ",
+    category:"แหล่งท่องเที่ยวธรรมชาติ • วิวชนบทและธรรมชาติ",
+    desc:"พื้นที่สีเขียวและวิถีชุมชนบรรยากาศเรียบง่ายในตำบลห้วยสำราญ เหมาะแก่การแวะชมบรรยากาศชนบทอีสานใต้และผ่อนคลาย",
+    time:"06:00 – 18:00 น.",
+    map:"https://www.google.com/maps/search/?api=1&query=ตำบลห้วยสำราญ+กระสัง+บุรีรัมย์"
+  }
+];
+
+let currentTambon="all";
+let currentCategory="all";
+
+const menuToggle=document.getElementById("menuToggle"),mainMenu=document.getElementById("mainMenu");
+function toggleMenu(){const isOpen=mainMenu.classList.toggle("show");menuToggle.classList.toggle("active",isOpen);menuToggle.setAttribute("aria-expanded",isOpen);menuToggle.setAttribute("aria-label",isOpen?"ปิดเมนู":"เปิดเมนู")}
+function closeMenu(){mainMenu.classList.remove("show");menuToggle.classList.remove("active");menuToggle.setAttribute("aria-expanded","false");menuToggle.setAttribute("aria-label","เปิดเมนู")}
+document.addEventListener("click",e=>{if(!mainMenu.contains(e.target)&&!menuToggle.contains(e.target))closeMenu()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+
+function handleImgError(imgEl){
+  const base=imgEl.dataset.base;
+  const stage=imgEl.dataset.stage||"png";
+  if(!base){
+    imgEl.onerror=null;
+    imgEl.src=FALLBACK_IMG;
+    return;
+  }
+  if(stage==="png"){
+    imgEl.dataset.stage="jpg";
+    imgEl.src=`${base}.jpg`;
+    return;
+  }
+  if(stage==="jpg"){
+    imgEl.dataset.stage="webp";
+    imgEl.src=`${base}.webp`;
+    return;
+  }
+  imgEl.onerror=null;
+  imgEl.src=FALLBACK_IMG;
+}
+
+function getFavIds(){
+  try{
+    const raw=JSON.parse(localStorage.getItem(FAVORITES_KEY)||"[]");
+    return Array.isArray(raw)?raw.filter(id=>typeof id==="string"&&id.trim()):[];
+  }catch(e){return[]}
+}
+
+function getFavMeta(){
+  try{
+    const raw=JSON.parse(localStorage.getItem(FAVORITES_META_KEY)||"{}");
+    return raw&&typeof raw==="object"?raw:{};
+  }catch(e){return{}}
+}
+
+function notifyFavoritesUpdated(ids, meta){
+  if(window.TravelGoFav&&typeof window.TravelGoFav.refreshBadge==="function"){
+    window.TravelGoFav.refreshBadge(true);
+  }
+  window.dispatchEvent(new CustomEvent("travelgo:favorites-updated",{detail:{ids,meta}}));
+}
+
+function toggleFavorite(place){
+  const ids=getFavIds();
+  const meta=getFavMeta();
+  const idx=ids.indexOf(place.id);
+  if(idx>-1){
+    ids.splice(idx,1);
+    delete meta[place.id];
+  }else{
+    ids.push(place.id);
+    meta[place.id]={
+      id:place.id,
+      title:place.name,
+      province:"บุรีรัมย์",
+      district:"อำเภอกระสัง",
+      category:place.category,
+      href:place.page
+    };
+  }
+  localStorage.setItem(FAVORITES_KEY,JSON.stringify(ids));
+  localStorage.setItem(FAVORITES_META_KEY,JSON.stringify(meta));
+  notifyFavoritesUpdated(ids,meta);
+  applyFilters();
+}
+
+function selectCategory(category, btnEl){
+  currentCategory=category;
+  document.querySelectorAll(".cat-pill").forEach(b=>b.classList.remove("active"));
+  if(btnEl)btnEl.classList.add("active");
+  applyFilters();
+}
+
+function selectTambon(tambon, btnEl){
+  currentTambon=tambon;
+  document.querySelectorAll(".pill-btn").forEach(b=>b.classList.remove("active"));
+  if(btnEl)btnEl.classList.add("active");
+  applyFilters();
+}
+
+function resetFilters(){
+  currentCategory="all";
+  currentTambon="all";
+  const input=document.getElementById("placeFilter");
+  if(input)input.value="";
+  document.querySelectorAll(".cat-pill").forEach(b=>b.classList.toggle("active",b.dataset.category==="all"));
+  document.querySelectorAll(".pill-btn").forEach(b=>b.classList.toggle("active",b.dataset.tambon==="all"));
+  applyFilters();
+}
+
+function applyFilters(){
+  const input=document.getElementById("placeFilter");
+  const q=(input?input.value:"").trim().toLowerCase();
+  const grid=document.getElementById("placeGrid");
+  const countEl=document.getElementById("placeCount");
+  if(!grid)return;
+
+  const favIds=new Set(getFavIds());
+  const filtered=placesKrasang.filter(p=>{
+    const matchCategory=currentCategory==="all"||p.mainCategory===currentCategory||p.category.toLowerCase().includes(currentCategory.toLowerCase());
+    const matchTambon=currentTambon==="all"||p.tambon===currentTambon;
+    const matchText=!q||String(p.no)===q||p.name.toLowerCase().includes(q)||p.tambon.toLowerCase().includes(q)||p.category.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q);
+    return matchCategory&&matchTambon&&matchText;
+  });
+
+  if(countEl)countEl.textContent=`แสดง ${filtered.length} จาก ${placesKrasang.length} สถานที่`;
+  grid.innerHTML="";
+
+  if(!filtered.length){
+    grid.innerHTML=`
+      <div class="empty-search">
+        <div>ไม่พบสถานที่ที่ตรงกับหมวดหมู่หรือคำค้นหา ลองเลือกหมวดหมู่/ตำบลอื่นดูนะครับ</div>
+        <button type="button" class="reset-btn" onclick="resetFilters()">ล้างตัวกรองทั้งหมด</button>
+      </div>
+    `;
+    return;
+  }
+
+  filtered.forEach(p=>{
+    const isSaved=favIds.has(p.id);
+    const card=document.createElement("article");
+    card.className=`place-card ${isSaved?"is-fav":""}`;
+
+    card.innerHTML=`
+      <div class="card-img-wrap">
+        <span class="card-num">#${p.no}</span>
+        <button type="button" class="fav-toggle ${isSaved?"saved":""}" aria-label="บันทึกรายการโปรด" aria-pressed="${isSaved}" title="${isSaved?"นำออกจากรายการโปรด":"บันทึกเป็นรายการโปรด"}">★</button>
+        <a href="${p.page}" style="display:block;width:100%;height:100%">
+          <img src="${p.imgBase}.png" data-base="${p.imgBase}" data-stage="png" alt="${p.name}" class="card-img" loading="lazy" onerror="handleImgError(this)">
+        </a>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="badges">
+            <span class="tambon-tag">${p.tambon}</span>
+            <span class="cat-tag">${p.category}</span>
+          </div>
+          <a href="${p.page}" class="place-title-link"><h2 class="place-name">${p.name}</h2></a>
+          <p class="place-desc">${p.desc}</p>
+          <div class="card-meta">🕒 ${p.time}</div>
+        </div>
+        <div class="card-footer">
+          <a href="${p.page}" class="detail-btn">รายละเอียดสถานที่</a>
+          <a href="${p.map}" target="_blank" rel="noopener noreferrer" class="map-link">แผนที่ ↗</a>
+        </div>
+      </div>
+    `;
+
+    const favBtn=card.querySelector(".fav-toggle");
+    favBtn.addEventListener("click",e=>{
+      e.preventDefault();
+      e.stopPropagation();
+      toggleFavorite(p);
+    });
+    grid.appendChild(card);
+  });
+}
+
+window.addEventListener("storage",e=>{
+  if(e.key===FAVORITES_KEY||e.key===FAVORITES_META_KEY){
+    if(window.TravelGoFav&&typeof window.TravelGoFav.refreshBadge==="function"){
+      window.TravelGoFav.refreshBadge(true);
+    }
+    applyFilters();
+  }
+});
+applyFilters();
+</script>
+</body>
+</html>
